@@ -6,15 +6,15 @@ import type { DeepSeekSettings } from "../settings.ts";
 import { readCustomModelEntries } from "@t3tools/shared/model";
 import { DSH_USAGE_BRIDGE_SOURCE } from "./usageBridgePlugin.ts";
 
-/** The credential reference the managed profile uses, so a stray stored key cannot outrank T3's. */
+/** The credential reference the managed profile uses, so a stray stored key cannot outrank Polycode's. */
 export const T3_DEEPSEEK_API_KEY_ENV = "T3_DEEPSEEK_API_KEY";
 
 const PROFILE_BUNDLES = ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-acp-app"] as const;
-const MANAGED_MARKER = "# Managed by T3 Code's DeepSeek provider. Local edits are overwritten.\n";
+const MANAGED_MARKER = "# Managed by Polycode's DeepSeek provider. Local edits are overwritten.\n";
 const USAGE_BRIDGE_PACKAGE = "dsh-usage-bridge";
 
 export interface DeepSeekDshLayout {
-  /** Instance root inside T3 Code's state directory. */
+  /** Instance root inside Polycode's state directory. */
   readonly root: string;
   /** `DSH_HOME`: profiles, sessions, and credentials for this instance. */
   readonly home: string;

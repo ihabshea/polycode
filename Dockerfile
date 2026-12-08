@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 #
-# Polymath Code — self-hosted build of the T3 Code web platform.
+# Polycode — self-hosted build of the T3 Code web platform.
 #
 # One process serves the SPA, the HTTP API, and the WebSocket transport on one
 # origin, so cookies, pairing, and the ticket-authenticated socket all behave as
@@ -22,14 +22,14 @@ WORKDIR /src
 COPY . .
 
 # The product name is compiled into the web bundle and the document title.
-ARG APP_BASE_NAME="Polymath Code"
+ARG APP_BASE_NAME="Polycode"
 ENV VITE_APP_BASE_NAME=$APP_BASE_NAME
 
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile
 RUN pnpm --filter @t3tools/web build
 RUN node apps/server/scripts/cli.ts build
-RUN pnpm --filter t3 deploy --prod /out \
+RUN pnpm --filter polycode deploy --prod /out \
     && find /out -name '*.map' -delete
 
 FROM node:26-bookworm-slim AS runtime

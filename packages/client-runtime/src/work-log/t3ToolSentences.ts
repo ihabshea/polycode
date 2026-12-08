@@ -1,7 +1,7 @@
 import { msg, select, part, type Msg } from "gt-i18n";
 
 /**
- * Whole sentences for each T3 MCP tool row, keyed by the tool's labels from
+ * Whole sentences for each Polycode MCP tool row, keyed by the tool's labels from
  * `@t3tools/shared/t3McpToolPresentation`.
  */
 export interface T3ToolSentence {
@@ -604,29 +604,29 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Creating T3 threads",
-            completed: "Created T3 threads",
-            failed: "Failed to create T3 threads",
-            declined: "Declined to create T3 threads",
-            stopped: "Stopped creating T3 threads",
-            other: "Creating T3 threads",
+            inProgress: "Creating Polycode threads",
+            completed: "Created Polycode threads",
+            failed: "Failed to create Polycode threads",
+            declined: "Declined to create Polycode threads",
+            stopped: "Stopped creating Polycode threads",
+            other: "Creating Polycode threads",
           },
         )}`,
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\na Polycode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Starting a T3 thread",
-            completed: "Started a T3 thread",
-            failed: "Failed to start a T3 thread",
-            declined: "Declined to start a T3 thread",
-            stopped: "Stopped starting a T3 thread",
-            other: "Starting a T3 thread",
+            inProgress: "Starting a Polycode thread",
+            completed: "Started a Polycode thread",
+            failed: "Failed to start a Polycode thread",
+            declined: "Declined to start a Polycode thread",
+            stopped: "Stopped starting a Polycode thread",
+            other: "Starting a Polycode thread",
           },
         )}`,
     },
@@ -638,63 +638,63 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Listing T3 threads",
-            completed: "Listed T3 threads",
-            failed: "Failed to list T3 threads",
-            declined: "Declined to list T3 threads",
-            stopped: "Stopped listing T3 threads",
-            other: "Listing T3 threads",
+            inProgress: "Listing Polycode threads",
+            completed: "Listed Polycode threads",
+            failed: "Failed to list Polycode threads",
+            declined: "Declined to list Polycode threads",
+            stopped: "Stopped listing Polycode threads",
+            other: "Listing Polycode threads",
           },
         )}`,
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\na Polycode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Reading a T3 thread",
-            completed: "Read a T3 thread",
-            failed: "Failed to read a T3 thread",
-            declined: "Declined to read a T3 thread",
-            stopped: "Stopped reading a T3 thread",
-            other: "Reading a T3 thread",
+            inProgress: "Reading a Polycode thread",
+            completed: "Read a Polycode thread",
+            failed: "Failed to read a Polycode thread",
+            declined: "Declined to read a Polycode thread",
+            stopped: "Stopped reading a Polycode thread",
+            other: "Reading a Polycode thread",
           },
         )}`,
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto a Polycode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Sending to a T3 thread",
-            completed: "Sent to a T3 thread",
-            failed: "Failed to send to a T3 thread",
-            declined: "Declined to send to a T3 thread",
-            stopped: "Stopped sending to a T3 thread",
-            other: "Sending to a T3 thread",
+            inProgress: "Sending to a Polycode thread",
+            completed: "Sent to a Polycode thread",
+            failed: "Failed to send to a Polycode thread",
+            declined: "Declined to send to a Polycode thread",
+            stopped: "Stopped sending to a Polycode thread",
+            other: "Sending to a Polycode thread",
           },
         )}`,
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor a Polycode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Waiting for a T3 thread",
-            completed: "Waited for a T3 thread",
-            failed: "Failed to wait for a T3 thread",
-            declined: "Declined to wait for a T3 thread",
-            stopped: "Stopped waiting for a T3 thread",
-            other: "Waiting for a T3 thread",
+            inProgress: "Waiting for a Polycode thread",
+            completed: "Waited for a Polycode thread",
+            failed: "Failed to wait for a Polycode thread",
+            declined: "Declined to wait for a Polycode thread",
+            stopped: "Stopped waiting for a Polycode thread",
+            other: "Waiting for a Polycode thread",
           },
         )}`,
     },
@@ -734,18 +734,18 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\na Polycode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Interrupting a T3 thread",
-            completed: "Requested an interrupt of a T3 thread",
-            failed: "Failed to interrupt a T3 thread",
-            declined: "Declined to interrupt a T3 thread",
-            stopped: "Stopped interrupting a T3 thread",
-            other: "Interrupting a T3 thread",
+            inProgress: "Interrupting a Polycode thread",
+            completed: "Requested an interrupt of a Polycode thread",
+            failed: "Failed to interrupt a Polycode thread",
+            declined: "Declined to interrupt a Polycode thread",
+            stopped: "Stopped interrupting a Polycode thread",
+            other: "Interrupting a Polycode thread",
           },
         )}`,
     },
@@ -1539,12 +1539,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Updating T3 thread metadata",
-            completed: "Updated T3 thread metadata",
-            failed: "Failed to update T3 thread metadata",
-            declined: "Declined to update T3 thread metadata",
-            stopped: "Stopped updating T3 thread metadata",
-            other: "Updating T3 thread metadata",
+            inProgress: "Updating Polycode thread metadata",
+            completed: "Updated Polycode thread metadata",
+            failed: "Failed to update Polycode thread metadata",
+            declined: "Declined to update Polycode thread metadata",
+            stopped: "Stopped updating Polycode thread metadata",
+            other: "Updating Polycode thread metadata",
           },
         )}`,
     },

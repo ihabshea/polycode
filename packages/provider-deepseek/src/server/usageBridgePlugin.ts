@@ -9,7 +9,7 @@ export const DSH_USAGE_BRIDGE_SOURCE = `/**
  * DSH's ACP surface only carries context occupancy (\`usage_update\` used/size).
  * This plugin observes the committed session event stream and appends one
  * JSON record per model request (and turn boundary) to the file named by
- * \`DSH_USAGE_LOG\`, so an ACP client such as T3 Code can attribute exact token
+ * \`DSH_USAGE_LOG\`, so an ACP client such as Polycode can attribute exact token
  * usage (including cache-read/cache-write and reasoning buckets) to the
  * turn it belongs to.
  *

@@ -1,11 +1,11 @@
-# Run your own Polymath Code
+# Run your own Polycode
 
 This page is for **friends and collaborators who want their own environment**. Each person runs
-Polymath Code on their own machine and pairs only their own browsers and phone with it. Nothing is
+Polycode on their own machine and pairs only their own browsers and phone with it. Nothing is
 shared between installations: your projects, sessions, credentials, agents, and Git worktrees stay
 on your machine.
 
-> The host at `t3.polymathlabs.xyz` belongs to its owner. Do not ask that owner for a pairing link;
+> The host at `code.polymathlabs.xyz` belongs to its owner. Do not ask that owner for a pairing link;
 > run your own copy with the steps below.
 
 ## What you need
@@ -21,21 +21,21 @@ macOS Apple Silicon and Intel, and Linux x86_64/arm64 build natively.
 
 ## Prebuilt executable (Linux x64)
 
-The [latest release](https://github.com/ihabshea/t3code/releases/latest) publishes a self-contained
+The [latest release](https://github.com/ihabshea/polycode/releases/latest) publishes a self-contained
 Linux x64 archive. It includes the web client, the DeepSeek Harness, Codex, and Claude Code; Node,
 Docker, and compilers are not required on the target machine.
 
 ```sh
-curl -LO https://github.com/ihabshea/t3code/releases/download/v0.1.15-polymath.1/t3-0.1.15-polymath.1-linux-x64.tar.gz
-tar -xzf t3-0.1.15-polymath.1-linux-x64.tar.gz
-cd t3-0.1.15-polymath.1-linux-x64
-./t3 serve --host 127.0.0.1 --port 3773
+curl -LO https://github.com/ihabshea/polycode/releases/download/v0.1.15/polycode-0.1.15-linux-x64.tar.gz
+tar -xzf polycode-0.1.15-linux-x64.tar.gz
+cd polycode-0.1.15-linux-x64
+./polycode serve --host 127.0.0.1 --port 3773
 ```
 
 Open `http://localhost:3773` for the product page, then mint your own link and pair this browser:
 
 ```sh
-./t3 auth pairing create --base-url http://localhost:3773
+./polycode auth pairing create --base-url http://localhost:3773
 ```
 
 The archive is built for x86_64 Linux. macOS and Windows builds come from source (or Docker) until
@@ -44,7 +44,7 @@ signed artifacts are published; the download cards on the landing page point at 
 ## One command
 
 ```sh
-git clone https://github.com/ihabshea/t3code.git
+git clone https://github.com/ihabshea/polycode.git
 cd t3code
 ./deploy/quickstart.sh
 ```
@@ -52,7 +52,7 @@ cd t3code
 The script:
 
 1. checks Docker and Compose,
-2. builds the Polymath Code image (first run: a few minutes),
+2. builds the Polycode image (first run: a few minutes),
 3. starts the server on the first free port from `3773`,
 4. makes the `workspaces/` folder writable by the container,
 5. waits for the health endpoint, and

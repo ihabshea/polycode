@@ -39,7 +39,7 @@ export class HostResources extends Context.Service<
     /** The latest pressure, sampling once when nobody listens. */
     readonly readPressure: Effect.Effect<HostPressure>;
   }
->()("t3/resourceTelemetry/HostResources") {}
+>()("polycode/resourceTelemetry/HostResources") {}
 
 // Linux CPU list syntax, as in Cpus_allowed_list: "0-3,8,10-11".
 function parseCpuList(list: string): ReadonlySet<number> | null {
@@ -204,7 +204,7 @@ const cpuPsiLevel = (previous: HostPressureLevel, cpuSome: number) =>
 
 /**
  * Waiting work counts as CPU overload only while the CPUs are nearly all busy, with the same
- * hysteresis. Load also counts disk waits, and host PSI also counts a cgroup outside T3 held at
+ * hysteresis. Load also counts disk waits, and host PSI also counts a cgroup outside Polycode held at
  * its own cpu.max.
  */
 function whileCpusBusy(
@@ -227,7 +227,7 @@ function diskLevel(previous: HostPressureLevel, free: number, total: number): Ho
 
 /**
  * `full` means every task waited. The agents slice is throttled first, so it gets looser
- * thresholds. Host PSI also rises for a cgroup outside T3 stalled at its own limit, so beside
+ * thresholds. Host PSI also rises for a cgroup outside Polycode stalled at its own limit, so beside
  * the slice it counts only while memory is short. An unreadable kind keeps its level.
  */
 export function nextPressureLevels(
@@ -681,7 +681,7 @@ const make = Effect.fn("makeHostResources")(function* () {
   });
 
   // libuv cannot cancel started `statfs`/`realpath` calls; keep separate bounded budgets for primary
-  // T3 storage (2) and optional discovery (1) so total probes stay below libuv's 4-worker default.
+  // Polycode storage (2) and optional discovery (1) so total probes stay below libuv's 4-worker default.
   type StatfsResult = {
     readonly blocks: number;
     readonly bsize: number;
@@ -881,7 +881,7 @@ const make = Effect.fn("makeHostResources")(function* () {
     const statsByPath = new Map(t3DiskDirs.map((dir, index) => [dir, primaryStats[index] ?? null]));
     let mounts: ReadonlyArray<DiscoveredMount> = [];
     // Reserve primary slots strictly for `t3DiskDirs`; run all optional discovery and mount probes
-    // (T3-first) under one shared deadline so slow drives never starve pressure checks or the 5 s RPC.
+    // (Polycode-first) under one shared deadline so slow drives never starve pressure checks or the 5 s RPC.
     yield* Effect.gen(function* () {
       const discovered = yield* discoverMounts;
       mounts = [
@@ -954,7 +954,7 @@ const make = Effect.fn("makeHostResources")(function* () {
         ? NodeOS.loadavg()[0]! / Math.max(1, NodeOS.availableParallelism())
         : null;
     const previous = yield* Ref.get(levels);
-    // Host PSI also counts tasks a cgroup outside T3 holds back at its own cpu.max, so a level it
+    // Host PSI also counts tasks a cgroup outside Polycode holds back at its own cpu.max, so a level it
     // would raise is checked against the CPUs and the quotas the server itself has.
     const cgroup =
       cpuSome !== null && cpuPsiLevel(previous.cpu, cpuSome) !== "none"

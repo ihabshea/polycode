@@ -2551,7 +2551,7 @@ export function AboutSettingsPanel() {
       <SettingsSection id="distribution" title={gt`Distribution`}>
         <SettingsRow
           title={gt`Unofficial fork`}
-          description={gt`Polymath Code is a self-hosted, unofficial fork of T3 Code. The upstream project and its maintainers do not endorse this deployment.`}
+          description={gt`Polycode is an independent, self-hosted fork of T3 Code. T3 Code and its marks belong to T3 Tools, Inc. This deployment is not affiliated with or endorsed by T3 Tools.`}
           control={
             <Button
               render={
@@ -2570,7 +2570,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           title={gt`License`}
-          description={gt`Source code is MIT licensed. T3 Code's name, wordmark, and icons belong to T3 Tools, Inc.`}
+          description={gt`Polycode's source is MIT licensed. T3 Code's name, wordmark, and icons belong to T3 Tools, Inc.; Polycode's own marks belong to this project.`}
         />
       </SettingsSection>
 
@@ -2594,7 +2594,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           {...setting("open-source-licenses")}
-          description={gt`Notices for dependencies, assets, and optional tools used by T3 Code.`}
+          description={gt`Notices for dependencies, assets, and optional tools used by Polycode.`}
           control={
             <Button
               render={<Link to="/settings/open-source-licenses" />}

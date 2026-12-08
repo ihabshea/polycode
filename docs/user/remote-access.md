@@ -28,7 +28,7 @@ Environments use their machine's name. To rename one on every device, choose **R
 
 ### Approve new devices
 
-By default, any device signed into your T3 Connect account can connect. Turn on **Require approval for new devices** in **Settings → Sharing & access** on the host so new devices must present a short code (valid 10 minutes) that you approve from an existing device or via `t3 auth connect-device approve <code>`. Revoke devices anytime in **Settings → Sharing & access** or `t3 auth connect-device revoke <code>`.
+By default, any device signed into your T3 Connect account can connect. Turn on **Require approval for new devices** in **Settings → Sharing & access** on the host so new devices must present a short code (valid 10 minutes) that you approve from an existing device or via `polycode auth connect-device approve <code>`. Revoke devices anytime in **Settings → Sharing & access** or `polycode auth connect-device revoke <code>`.
 
 ### More machines with T3 Chat
 
@@ -68,7 +68,7 @@ In the desktop app, open **Settings → Environments → Add environment → SSH
 
 - Provider CLIs must be on a non-interactive login shell's `PATH` (check with `ssh user@example.com 'sh -lc "command -v claude codex"'`).
 - For 2FA/Duo hosts on macOS/Linux, enable SSH `ControlMaster` in `~/.ssh/config` and open a terminal SSH session first.
-- Revoke unused SSH sessions in **Settings → Sharing & access** or `t3 auth session revoke <id>`.
+- Revoke unused SSH sessions in **Settings → Sharing & access** or `polycode auth session revoke <id>`.
 
 ## Browser on a remote environment
 
@@ -130,10 +130,10 @@ Over a link with less than full access, the thread arrives limited the way that 
 
 ## Manage or revoke access
 
-Manage pairing links and active client sessions in **Settings → Sharing & access** or via `t3 auth --help`.
+Manage pairing links and active client sessions in **Settings → Sharing & access** or via `polycode auth --help`.
 
-- **Shared links**: Pass `--uses <n>` to `t3 auth pairing create` to let one link pair several people (each browser gets its own session, and the link stops after its last use). See [self-hosting](../self-hosting.md#pairing-several-people-from-one-link).
-- **Scoped tokens**: Pass `--scope <scope>` (repeatable) to `t3 pair`, `t3 auth pairing create`, or `t3 auth session issue` to restrict permissions (e.g. `orchestration:read`, `source-control:write`, `filesystem:read`, `filesystem:write`, `terminal:operate`, `relay:configure`). Re-pair with a fresh link to change an existing client's scopes.
+- **Shared links**: Pass `--uses <n>` to `polycode auth pairing create` to let one link pair several people (each browser gets its own session, and the link stops after its last use). See [self-hosting](../self-hosting.md#pairing-several-people-from-one-link).
+- **Scoped tokens**: Pass `--scope <scope>` (repeatable) to `t3 pair`, `polycode auth pairing create`, or `polycode auth session issue` to restrict permissions (e.g. `orchestration:read`, `source-control:write`, `filesystem:read`, `filesystem:write`, `terminal:operate`, `relay:configure`). Re-pair with a fresh link to change an existing client's scopes.
 - **Deregister from T3 Connect**: Open your account menu → **T3 Connect → Deregister** (or `t3 connect unlink` / `t3 connect logout` on CLI hosts). Idle tunnels are automatically cleaned up after 5–10 minutes offline and recreated on reconnect (hosts on older versions offline for 7+ days need an update first).
 - Treat pairing URLs and codes as passwords—never paste them into logs or screenshots.
 

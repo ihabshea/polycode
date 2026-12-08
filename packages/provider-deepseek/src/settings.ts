@@ -57,7 +57,7 @@ export const DeepSeekSettings = makeProviderSettingsSchema(
       Schema.annotateKey({
         title: "Harness binary path",
         description:
-          "The DeepSeek Harness command T3 Code runs as an Agent Client Protocol agent (default `dsh`).",
+          "The DeepSeek Harness command Polycode runs as an Agent Client Protocol agent (default `dsh`).",
         providerSettingsForm: { placeholder: "dsh", clearWhenEmpty: "omit" },
       }),
     ),
@@ -104,8 +104,8 @@ export const DeepSeekSettings = makeProviderSettingsSchema(
       Schema.annotateKey({
         title: "Harness home path",
         description:
-          "Optional DSH_HOME override. Blank keeps harness state, credentials, and sessions under this environment's T3 Code state directory.",
-        providerSettingsForm: { placeholder: "Managed by T3 Code", clearWhenEmpty: "omit" },
+          "Optional DSH_HOME override. Blank keeps harness state, credentials, and sessions under this environment's Polycode state directory.",
+        providerSettingsForm: { placeholder: "Managed by Polycode", clearWhenEmpty: "omit" },
       }),
     ),
   },

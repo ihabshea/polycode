@@ -1,6 +1,6 @@
 # DeepSeek
 
-Polymath Code ships DeepSeek as a first-class provider. It drives the official
+Polycode ships DeepSeek as a first-class provider. It drives the official
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) as an Agent Client
 Protocol agent, so DeepSeek runs as a real coding agent: it reads and edits files, runs shell
 commands, explores repositories, runs tests, and iterates — on your server, under T3 Code's

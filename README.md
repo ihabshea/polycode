@@ -1,126 +1,104 @@
 <p align="center">
-  <img src="./assets/dev/blueprint-web-icon-192x192.png" width="80" height="80" alt="Polymath Code logo" />
+  <img src="./assets/dev/blueprint-web-icon-192x192.png" width="80" height="80" alt="Polycode logo" />
 </p>
 
-<h1 align="center">Polymath Code</h1>
-
-<p align="center">A self-hosted, browser-only control plane for coding agents.<br/>Unofficial fork of <a href="https://github.com/pingdotgg/t3code">T3 Code</a>.</p>
+<h1 align="center">Polycode</h1>
 
 <p align="center">
-  <a href="./docs/self-hosting.md"><strong>Self-host</strong></a> ·
-  <a href="./docs/providers-deepseek.md">DeepSeek</a> ·
-  <a href="./docs/security-model.md">Security</a> ·
-  <a href="./docs/README.md">Docs</a>
+  A self-hosted, browser-only control plane for coding agents.<br/>
+  Run Claude, Codex, DeepSeek, and any ACP agent on your own machine, then drive them from a desktop
+  dashboard or your phone.
 </p>
 
-> **This is a fork, not T3 Code.** Polymath Code is an unofficial, self-hosted build of
-> [T3 Code](https://github.com/pingdotgg/t3code). It is not affiliated with or endorsed by T3 Tools,
-> Inc. It uses its own name, icons, and branding as their trademark policy requires; the source
-> remains MIT licensed. Upstream download, app-store, and subscription links below refer to T3 Code,
-> not to this fork. What this fork adds: a native [DeepSeek Harness](./docs/providers-deepseek.md)
-> provider with model discovery, permission mapping, and exact usage reporting; production container
-> and reverse-proxy deployment; and a documented [security model](./docs/security-model.md).
->
-> Download a standalone Linux executable from the [latest release](https://github.com/ihabshea/t3code/releases/latest),
-> or run it with `./deploy/quickstart.sh` — see [Run your own copy](./docs/run-your-own.md)
-> (or [Self-hosting](./docs/self-hosting.md) for a server with a domain).
->
-> **This hosted instance belongs to its owner.** Friends should run their own copy; do not share its
-> pairing links.
+<p align="center">
+  <a href="https://code.polymathlabs.xyz">Live site</a> ·
+  <a href="https://github.com/ihabshea/polycode/releases/latest">Downloads</a> ·
+  <a href="./docs/run-your-own.md">Run your own</a> ·
+  <a href="./docs/self-hosting.md">Self-hosting</a>
+</p>
 
-T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
+> **Credit and independence.** Polycode is an independent, self-hosted fork of
+> [T3 Code](https://github.com/pingdotgg/t3code), which is MIT licensed and maintained by T3 Tools,
+> Inc. T3 Code and its marks belong to T3 Tools, Inc. Polycode is not affiliated with or endorsed by
+> T3 Tools. The upstream project supplies the foundation; the DeepSeek Harness integration, Polycode
+> branding, landing page, dashboard, and deployment tooling live in this fork.
 
-It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+## What it does
 
-## What you get
+Polycode runs the coding agents on your machine and gives them one fast interface. Start a thread at
+your desk, then approve the next step from your phone.
 
-- **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to.
-- **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
-- **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.
-- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [T3 Connect](./docs/user/remote-access.md).
-- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
-- **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.
-- **Open.** Source code is MIT licensed. If you don't like something, fork it under your own branding (see [Trademarks and forks](#trademarks-and-forks)).
+- **Bring your own agents.** Claude Code, Codex, DeepSeek Harness, and any ACP-compatible agent.
+- **Desktop dashboard and mobile client.** Manage devices, sessions, and permissions from the
+  desktop; keep threads, approvals, and terminals on the phone.
+- **Real access control.** Pair a phone or teammate with exactly the scopes they need, and revoke
+  any session from the dashboard.
+- **Self-hosted.** Your files, credentials, and agent state stay on your hardware. No vendor cloud
+  and no resold tokens.
+
+Polycode does not resell subscriptions. It drives the agents you are already signed in to.
 
 ## Install
 
-### Desktop app
+### Linux executable (no Docker)
 
-[Download T3 Code](https://t3.codes/download) for macOS, Windows, or Linux. You can also use a package manager:
+Download the [latest release](https://github.com/ihabshea/polycode/releases/latest), extract it, and
+run:
 
-| Platform       | Command                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| macOS          | `brew install --cask t3-code`                                        |
-| Windows        | `winget install T3Tools.T3Code` or `scoop install extras/t3code`     |
-| Arch Linux     | `yay -S t3code-bin`                                                  |
-| Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |
-| Debian, Ubuntu | `.deb` from [Releases](https://github.com/pingdotgg/t3code/releases) |
-
-### Command line
-
-This installs the `t3` command. Run `t3` to start the server and open the web app.
-
-```bash
-curl -fsSL https://t3.codes/install.sh | sh
+```sh
+tar -xzf polycode-0.1.15-linux-x64.tar.gz
+cd polycode-0.1.15-linux-x64
+./polycode serve --host 127.0.0.1 --port 3773
+./polycode auth pairing create --base-url http://localhost:3773
 ```
 
-On Windows, in PowerShell:
+Open the printed pairing link. The archive bundles the server, web client, DeepSeek Harness, Codex,
+and Claude Code; Node, Docker, and compilers are not required on the target.
 
-```powershell
-irm https://t3.codes/install.ps1 | iex
+### Docker
+
+```sh
+git clone https://github.com/ihabshea/polycode.git
+cd t3code
+./deploy/quickstart.sh
 ```
 
-To try it once without an install, run `npx t3@latest`.
+The quickstart builds the image, starts the server on a free port, and prints a one-time pairing
+link for your machine. See [Run your own copy](./docs/run-your-own.md) for macOS and Windows, phone
+pairing on a LAN, provider setup, backups, and upgrades. For a public hostname with TLS, use
+[Self-hosting](./docs/self-hosting.md).
 
-### Phone
+## Providers
 
-Get the app from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.
+The image installs the DeepSeek Harness, Codex, and Claude Code. Add your own credentials in
+**Settings → Providers**:
 
-### Sign in to an agent
+- **DeepSeek:** paste a DeepSeek API key.
+- **Codex / Claude:** sign in with your existing subscription, or mount this machine's logins with
+  `deploy/share-host-agent-logins.sh`.
+- **ACP:** point the provider at any compatible agent.
 
-T3 Code needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
+The server discovers models from each agent. Agent tools run on your machine under the thread's
+permission mode.
 
-[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install T3 Code](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.
+## Development
 
-## "Wait, what are you selling me?"
+Requires Node 26 and pnpm 12.
 
-Nothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
+```sh
+pnpm install
+pnpm --filter @t3tools/web dev
+pnpm --filter t3 test
+```
 
-We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork the source code and build the tool that you want, under your own name and branding.
+The web app is served by the Node server in production. The container build is
+`docker compose build`; the standalone executable is built with
+`node apps/server/scripts/cli.ts build-exe` followed by
+`node scripts/build-cli-archive.ts --platform linux --arch x64 --version <version>`.
 
-## Documentation
+## License and marks
 
-- [Install and first run](./docs/user/install.md)
-- [Remote access from a phone or another machine](./docs/user/remote-access.md)
-- [Permission modes](./docs/user/permission-modes.md)
-- [Source control](./docs/user/source-control.md)
-- [Connect outside agents over MCP](./docs/user/outside-agents.md)
-- [FAQ](./docs/user/faq.md)
-
-[All docs](./docs/README.md) has the full list.
-
-## Contributing
-
-We have limited review capacity. Small, focused fixes are the most likely to be merged. Features need an approved discussion first.
-
-- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you report a bug or open a pull request.
-- Put feature requests in [Ideas](https://github.com/pingdotgg/t3code/discussions/categories/ideas).
-- Build from source with the [development runbook](./docs/operations/00_development.md#first-checkout). The [architecture overview](./docs/internals/01_architecture.md) explains how it works.
-- Get help in [Discord](https://discord.gg/jn4EGJjrvv).
-
-## License
-
-The source code in this repository is licensed under the [MIT License](./LICENSE).
-
-## Trademarks and forks
-
-The MIT license applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, branding, or trade dress, including the **T3 Code** name, wordmark, logos, and application icons.
-
-If you fork, redistribute, or build on T3 Code's source code:
-
-- **Use your own branding.** Replace the T3 Code name, wordmark, logos, and application icons in any public fork, redistributed build, website, package, or app store listing.
-- **Be explicitly clear that your project is unofficial.** Do not use the T3 Code name, wordmark, logo, or branding in your own projects without making it unmistakably clear that your project is unofficial and not affiliated with or endorsed by T3 Tools, Inc.
-
-Using our name, wordmark, logo, or branding in a way that suggests official status or affiliation is trademark infringement and unlawful. **Any project indicating or implying that it is an official version of T3 Code when it is not will be pursued to the full extent of the law.**
-
-See [TRADEMARK.md](./TRADEMARK.md) for the full trademark and branding policy.
+The source code is MIT licensed, inherited from T3 Code. The MIT license grants no rights to T3
+Tools, Inc.'s trademarks, branding, or trade dress, including the **T3 Code** name, wordmark, logos,
+and application icons. Polycode uses its own name and marks. T3 Code is credited here and in
+**Settings → About**; its authors do not endorse this deployment.

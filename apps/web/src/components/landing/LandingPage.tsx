@@ -245,7 +245,7 @@ export function LandingPage() {
               {gt`Linux x64`}
             </div>
             <pre className="overflow-x-auto p-4 text-xs leading-6 text-foreground">
-              <code>{`tar -xzf t3-0.1.15-polymath.1-linux-x64.tar.gz\ncd t3-0.1.15-polymath.1-linux-x64\n./t3 serve --host 127.0.0.1 --port 3773\n./t3 auth pairing create --base-url http://localhost:3773`}</code>
+              <code>{`tar -xzf polycode-0.1.15-linux-x64.tar.gz\ncd polycode-0.1.15-linux-x64\n./polycode serve --host 127.0.0.1 --port 3773\n./polycode auth pairing create --base-url http://localhost:3773`}</code>
             </pre>
           </div>
         </section>
@@ -415,7 +415,7 @@ export function LandingPage() {
       <footer className="border-t border-border/60">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            {gt`${APP_BASE_NAME} is an unofficial, MIT-licensed fork of T3 Code. T3 Code's name, wordmark, and icons belong to T3 Tools, Inc.`}
+            {gt`${APP_BASE_NAME} is an independent, MIT-licensed fork of T3 Code. T3 Code and its marks belong to T3 Tools, Inc. This project is not affiliated with or endorsed by T3 Tools.`}
           </p>
           <div className="flex items-center gap-4">
             <a className="hover:text-foreground" href={POLYMATH_REPOSITORY_URL}>

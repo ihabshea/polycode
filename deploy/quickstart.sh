@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# One-command local install of Polymath Code on your own machine.
+# One-command local install of Polycode on your own machine.
 #
-#   git clone https://github.com/ihabshea/t3code.git
+#   git clone https://github.com/ihabshea/polycode.git
 #   cd t3code
 #   ./deploy/quickstart.sh
 #
@@ -44,7 +44,7 @@ if [ -f .env ]; then
 else
   step "Writing .env (port $PORT)"
   cat > .env <<ENV
-APP_BASE_NAME=Polymath Code
+APP_BASE_NAME=Polycode
 APP_IMAGE_TAG=latest
 T3CODE_PORT=$PORT
 WORKSPACES_DIR=$ROOT/workspaces
@@ -59,7 +59,7 @@ fi
 
 mkdir -p "$ROOT/workspaces"
 
-step "Building the Polymath Code image (first run takes a few minutes)"
+step "Building the Polycode image (first run takes a few minutes)"
 docker compose build
 
 # The server runs as uid 10001; make the host folder writable from inside the
@@ -68,7 +68,7 @@ step "Preparing the workspaces folder"
 docker compose run --rm --no-deps -u root --entrypoint sh t3 \
   -c 'chown -R 10001:10001 /workspaces' >/dev/null 2>&1 || true
 
-step "Starting Polymath Code"
+step "Starting Polycode"
 docker compose up -d
 
 step "Waiting for the server"
@@ -92,7 +92,7 @@ PAIR_URL="$(printf '%s\n' "$PAIRING_OUTPUT" | awk '/^Pair URL: /{sub(/^Pair URL:
 
 cat <<DONE
 
-Polymath Code is running:  http://localhost:${PORT}
+Polycode is running:  http://localhost:${PORT}
 Workspaces folder:         ${ROOT}/workspaces
 
 Open this link once, in the browser on this machine, to pair it:

@@ -1,6 +1,6 @@
 # The security model
 
-Polymath Code is a remotely accessible development environment. Its agents can read files, write
+Polycode is a remotely accessible development environment. Its agents can read files, write
 files, and run commands as the server's OS user. This document states the trust boundaries an
 operator must understand before exposing it, and the controls the product provides at each one.
 
@@ -41,7 +41,7 @@ multi-tenant SaaS boundary: threads of one environment share the same OS user an
 
 ## Authentication and sessions
 
-- **Pairing, not passwords.** The environment issues one-time pairing tokens (`t3 auth pairing
+- **Pairing, not passwords.** The environment issues one-time pairing tokens (`polycode auth pairing
   create`), exchanged for a scoped session cookie. Tokens expire in five minutes by default and
   cannot be reused.
 - **Scoped sessions.** A session carries explicit scopes (`orchestration:read`,

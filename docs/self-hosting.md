@@ -1,6 +1,6 @@
-# Self-hosting Polymath Code
+# Self-hosting Polycode
 
-Polymath Code is a self-hosted, browser-only build of the T3 Code agent control plane. One Node
+Polycode is a self-hosted, browser-only build of the T3 Code agent control plane. One Node
 process serves the SPA, the HTTP API, and the WebSocket transport on a single origin, runs the
 agents' tools on the server, and persists everything under one data directory.
 
@@ -99,8 +99,8 @@ Operational rules:
 - Treat pairing links like passwords. They are one-time, but anyone who opens one gets the scopes
   printed next to it.
 - Sessions unused for 30 days must re-pair. Revoke devices under **Settings → Sharing & access**
-  or with `t3 auth session revoke <id>`.
-- `t3 auth pairing create` must run against the same `T3CODE_HOME` as the server.
+  or with `polycode auth session revoke <id>`.
+- `polycode auth pairing create` must run against the same `T3CODE_HOME` as the server.
 - The bundled web client needs no build-time server URL: it talks to the origin that served it.
 
 ## Configuration
@@ -256,7 +256,7 @@ cold backup before every upgrade.
 ```sh
 corepack enable && corepack prepare pnpm@12.26.0 --activate   # Node 26 required
 pnpm install --frozen-lockfile
-VITE_APP_BASE_NAME="Polymath Code" pnpm --filter @t3tools/web build
+VITE_APP_BASE_NAME="Polycode" pnpm --filter @t3tools/web build
 node apps/server/scripts/cli.ts build        # bundles the server and copies dist/client
 T3CODE_HOME=/srv/polymath node apps/server/dist/bin.mjs serve --host 127.0.0.1 --port 3773
 ```

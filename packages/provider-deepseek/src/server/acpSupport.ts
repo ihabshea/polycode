@@ -16,7 +16,7 @@ import { DeepSeekUsageTail, type DeepSeekUsageBuckets } from "./usageBridge.ts";
 /** The ACP profile the harness boots for automation clients. */
 const DEEPSEEK_ACP_ARGS = ["--profile", "acp"] as const;
 
-/** Runtime modes the DeepSeek provider accepts, in T3's order of permission. */
+/** Runtime modes the DeepSeek provider accepts, in Polycode's order of permission. */
 export const DEEPSEEK_SUPPORTED_RUNTIME_MODES = [
   "approval-required",
   "auto-accept-edits",
@@ -26,7 +26,7 @@ export const DEEPSEEK_SUPPORTED_RUNTIME_MODES = [
 
 /**
  * DSH pins its sandbox and approval posture when the process starts and exposes
- * no ACP mode surface. T3's Full access is the only mode that lifts the
+ * no ACP mode surface. Polycode's Full access is the only mode that lifts the
  * workspace sandbox; every other mode runs with a writable workspace and asks
  * the client before an escalation.
  */
@@ -46,7 +46,7 @@ export interface DeepSeekSpawnEnvironmentInput {
 /**
  * The harness environment: managed variables win over inherited ones so an
  * ambient DSH_HOME or permission mode can never point a thread at another
- * instance's sessions or a wider sandbox than T3 chose.
+ * instance's sessions or a wider sandbox than Polycode chose.
  */
 export function buildDeepSeekSpawnEnvironment(
   input: DeepSeekSpawnEnvironmentInput,
@@ -78,7 +78,7 @@ export function deepSeekPromptUsage(totals: DeepSeekUsageBuckets): EffectAcpSche
   const inputTokens =
     totals.uncachedInputTokens + totals.cachedInputTokens + totals.cacheCreationTokens;
   return {
-    // T3's TurnTokenUsage contract multiplies nothing: input is every prompt
+    // Polycode's TurnTokenUsage contract multiplies nothing: input is every prompt
     // token including cache traffic, and reasoning is a subset of output.
     inputTokens,
     outputTokens: totals.outputTokens,

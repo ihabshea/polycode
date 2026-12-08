@@ -6,7 +6,7 @@ The usual checks run from the repository root:
 pnpm typecheck                      # effect-tsgo across packages
 pnpm test                           # unit and integration suites
 pnpm lint                           # oxlint with the repo's custom rules
-pnpm run --filter t3 build:bundle   # production server bundle
+pnpm run --filter polycode build:bundle   # production server bundle
 ```
 
 ## DeepSeek end-to-end acceptance
@@ -16,7 +16,7 @@ DeepSeek is a real agentic coding provider on a self-hosted server. It needs Nod
 `dsh`, and a built server bundle:
 
 ```sh
-pnpm --filter t3 build:bundle
+pnpm --filter polycode build:bundle
 node integrations/e2e/deepseek-workflow.mjs
 ```
 

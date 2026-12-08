@@ -34,7 +34,7 @@ import { deepSeekUsageReader } from "./usage.ts";
 
 const decodeDeepSeekSettings = Schema.decodeSync(DeepSeekSettings);
 
-// The harness updates through npm; T3 does not run a package manager for it.
+// The harness updates through npm; Polycode does not run a package manager for it.
 const MAINTENANCE = makeManualOnlyProviderMaintenanceCapabilities({
   provider: DEEPSEEK_DRIVER_KIND,
   packageName: null,

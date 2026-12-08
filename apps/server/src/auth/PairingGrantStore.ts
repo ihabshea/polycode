@@ -89,7 +89,7 @@ export class BootstrapCredentialScopeNotGrantedError extends Schema.TaggedError<
   }
 }
 
-/** The credential is valid but its T3 Connect device key still waits for approval. */
+/** The credential is valid but its Cloud Connect device key still waits for approval. */
 export class BootstrapCredentialConnectApprovalPendingError extends Schema.TaggedError<BootstrapCredentialConnectApprovalPendingError>()(
   "BootstrapCredentialConnectApprovalPendingError",
   {
@@ -97,7 +97,7 @@ export class BootstrapCredentialConnectApprovalPendingError extends Schema.Tagge
   },
 ) {
   override get message(): string {
-    return "This T3 Connect device is waiting for approval.";
+    return "This Cloud Connect device is waiting for approval.";
   }
 }
 
@@ -189,7 +189,7 @@ export class ConnectDevicesError extends Schema.TaggedError<ConnectDevicesError>
   },
 ) {
   override get message(): string {
-    return `Failed to ${this.operation} T3 Connect devices.`;
+    return `Failed to ${this.operation} Cloud Connect devices.`;
   }
 }
 
@@ -257,7 +257,7 @@ export class PairingGrantStore extends Context.Service<
       readonly purpose?: "startup";
       /** Issues a hidden `<LEVEL>-` code that only an agent sign-in at this level can spend. */
       readonly mcpApproval?: AuthMcpClientAccess;
-      /** Spendable only after someone trusts `proofKeyThumbprint` as a T3 Connect device. */
+      /** Spendable only after someone trusts `proofKeyThumbprint` as a Cloud Connect device. */
       readonly requiresConnectApproval?: boolean;
       /** Clients this link may pair; above 1 it stays spendable until exhausted. */
       readonly uses?: number;
@@ -309,7 +309,7 @@ export class PairingGrantStore extends Context.Service<
       },
     ) => Effect.Effect<BootstrapGrant, BootstrapCredentialError>;
   }
->()("t3/auth/PairingGrantStore") {}
+>()("polycode/auth/PairingGrantStore") {}
 
 interface StoredBootstrapGrant extends BootstrapGrant {
   readonly remainingUses: number | "unbounded";
@@ -486,7 +486,7 @@ const make = Effect.gen(function* () {
       (isDevStartupToken ? DEV_STARTUP_TTL_HOURS : DEFAULT_ONE_TIME_TOKEN_TTL_MINUTES);
     const now = yield* DateTime.now;
     const expiresAt = DateTime.add(now, { milliseconds: Duration.toMillis(ttl) });
-    // Purpose-bound codes (MCP approvals, T3 Connect) are always one-shot.
+    // Purpose-bound codes (MCP approvals, Cloud Connect) are always one-shot.
     const remainingUses =
       input?.mcpApproval !== undefined || input?.requiresConnectApproval === true
         ? null

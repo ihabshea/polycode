@@ -56,7 +56,7 @@ const DeepSeekProviderCapabilitiesV2 = {
     ...AcpProviderCapabilitiesV2.sessions,
     // `session/set_config_option` switches the model inside a live session.
     supportsModelSwitchInSession: true,
-    // DSH pins its sandbox when the process starts; T3 reopens the session per mode.
+    // DSH pins its sandbox when the process starts; Polycode reopens the session per mode.
     supportsRuntimeModeSwitchInSession: false,
   },
   tools: {

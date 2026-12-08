@@ -35,7 +35,7 @@ const layoutFor = (stateDir: string, dshHome = "") =>
   });
 
 describe("DeepSeek DSH home", () => {
-  it("keeps state under the T3 Code state directory by default", () => {
+  it("keeps state under the Polycode state directory by default", () => {
     const layout = layoutFor("/var/lib/t3/state");
     expect(layout.root).toBe("/var/lib/t3/state/deepseek/deepseek");
     expect(layout.home).toBe("/var/lib/t3/state/deepseek/deepseek/home");

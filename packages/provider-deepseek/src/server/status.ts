@@ -132,7 +132,7 @@ function routeModel(value: string): string | null {
 
 /**
  * Read the models and reasoning levels an ACP session advertises. The harness
- * publishes opaque `["provider","model"]` route values; T3 stores the model id as
+ * publishes opaque `["provider","model"]` route values; Polycode stores the model id as
  * the slug and lets the flavor map it back to the route value.
  */
 export function deepSeekModelsFromConfigOptions(
@@ -219,7 +219,7 @@ export const buildInitialDeepSeekProviderSnapshot = Effect.fn(
     auth: { status: "unknown" },
     message: settings.enabled
       ? "Checking DeepSeek Harness availability..."
-      : "DeepSeek is disabled in T3 Code settings.",
+      : "DeepSeek is disabled in Polycode settings.",
   });
 });
 
@@ -344,7 +344,7 @@ export const checkDeepSeekProviderStatus = Effect.fn("checkDeepSeekProviderStatu
       version: null,
       status: "warning",
       auth: { status: "unknown" },
-      message: "DeepSeek is disabled in T3 Code settings.",
+      message: "DeepSeek is disabled in Polycode settings.",
     });
   }
   const probeEnvironment = providerProbeEnvironment(environment);

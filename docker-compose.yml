@@ -1,4 +1,4 @@
-# Polymath Code — single-server deployment.
+# Polycode — single-server deployment.
 #
 #   cp deploy/.env.example .env
 #   docker compose up -d --build
@@ -12,7 +12,7 @@ services:
     build:
       context: .
       args:
-        APP_BASE_NAME: ${APP_BASE_NAME:-Polymath Code}
+        APP_BASE_NAME: ${APP_BASE_NAME:-Polycode}
     image: polymath-code:${APP_IMAGE_TAG:-latest}
     restart: unless-stopped
     init: true
