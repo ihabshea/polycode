@@ -101,9 +101,9 @@ ${PAIR_URL}
 Next steps
   - Add a DeepSeek API key: Settings -> Providers -> Add provider -> DeepSeek.
   - Add a project: Projects -> Add project, pointing at a folder under workspaces/.
-  - Phone on the same network: run \`POLYMATH_PORT=${PORT} ./deploy/quickstart.sh\`
-    after setting T3CODE_LAN=1 and T3_PUBLIC_HOST=<your-ip> is not required for
-    direct pairing; for HTTPS or access from outside, follow docs/self-hosting.md.
+  - Phone on the same network: set T3CODE_LAN=1 in .env, restart the stack, and
+    mint a link whose --base-url is your LAN address (see docs/run-your-own.md).
+    For HTTPS or access from outside, follow docs/self-hosting.md.
   - Logs: docker compose logs -f t3
   - Stop: docker compose down      Data keeps living in the t3data volume.
   - Update: git pull && docker compose build && docker compose up -d
