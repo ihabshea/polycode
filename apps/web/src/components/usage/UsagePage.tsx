@@ -183,6 +183,13 @@ function UsageModelDialogHost({
   );
 }
 
+export function formatUsageLatency(ms: number): string {
+  if (ms < 1_000) return `${Math.round(ms)} ms`;
+  if (ms < 60_000) return `${(ms / 1_000).toFixed(1)} s`;
+  const minutes = Math.floor(ms / 60_000);
+  return `${minutes}m ${Math.round((ms - minutes * 60_000) / 1_000)}s`;
+}
+
 export function UsagePage() {
   const [preferences, setPreferences] = useState(readUsagePagePreferences);
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
@@ -658,6 +665,18 @@ function UsageOverview({
   // scope.
   const loadingPartial = loading.partial === true;
   const unpricedShare = formatPercent(merged.costQuality.unpricedShare, undefined, locale);
+  const promptTokens =
+    merged.uncachedInputTokens + merged.cachedInputTokens + merged.cacheCreationTokens;
+  const cacheHitPercent =
+    promptTokens > 0 ? Math.round((merged.cachedInputTokens / promptTokens) * 100) : null;
+  const averageLatencyMs =
+    merged.requests > 0 && merged.durationMs > 0 ? merged.durationMs / merged.requests : null;
+  const costLabel =
+    merged.costQuality.providerReportedShare >= 0.999
+      ? gt({ context: "usage cost source" })`Provider reported`
+      : merged.costQuality.modelPricedShare > 0
+        ? gt({ context: "usage cost source" })`API estimate`
+        : gt({ context: "usage cost source" })`Unpriced`;
   const loadingProviders = new Set(
     PROVIDER_ORDER.filter((provider) => loading.everyProvider || loading.providers.has(provider)),
   );
@@ -723,8 +742,19 @@ function UsageOverview({
                     },
                   )}`}
                 </span>
-                {metric === "cost" && ` · ${gt`API estimate`}`}
+                {metric === "cost" && ` · ${costLabel}`}
               </span>
+              {merged.requests > 0 && (
+                <span>
+                  {` · ${gt`${{ count: formatCount(merged.requests, locale) }} requests`}`}
+                </span>
+              )}
+              {cacheHitPercent !== null && (
+                <span>{` · ${gt`${{ percent: cacheHitPercent }}% cache hit`}`}</span>
+              )}
+              {averageLatencyMs !== null && (
+                <span>{` · ${gt`${{ duration: formatUsageLatency(averageLatencyMs) }} avg`}`}</span>
+              )}
               {metric === "cost" && merged.costQuality.unpricedShare > 0 && (
                 <Popover>
                   <PopoverTrigger

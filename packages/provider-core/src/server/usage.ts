@@ -24,6 +24,10 @@ export interface UsageRecord {
   readonly speed: UsageSpeed;
   /** Number of underlying model requests summed into a turn summary when > 1. */
   readonly modelCalls?: number;
+  /** Requests this record accounts for, when one record is not exactly one request. */
+  readonly requests?: number;
+  /** Wall-clock duration of the work this record accounts for, when the provider reports it. */
+  readonly durationMs?: number;
   readonly unresolvedServiceTierTurnId?: string;
   readonly dedupeKey: string | null;
 }

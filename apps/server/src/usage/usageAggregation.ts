@@ -61,6 +61,8 @@ interface MutableBucket {
   ultrafastCostUsd: number;
   speedPremiumUsd: number;
   records: number;
+  requests: number;
+  durationMs: number;
   unpricedRecords: number;
   unpricedTokens: number;
   providerReportedRecords: number;
@@ -168,6 +170,8 @@ export interface PreAggregatedDayBucket {
   readonly ultrafastCostUsd: number;
   readonly speedPremiumUsd: number;
   readonly records: number;
+  readonly requests: number;
+  readonly durationMs: number;
   readonly unpricedRecords: number;
   readonly unpricedTokens: number;
   readonly providerReportedRecords: number;
@@ -238,6 +242,8 @@ export function preAggregateFileRecords(
           ultrafastCostUsd: 0,
           speedPremiumUsd: 0,
           records: 0,
+          requests: 0,
+          durationMs: 0,
           unpricedRecords: 0,
           unpricedTokens: 0,
           providerReportedRecords: 0,
@@ -263,6 +269,8 @@ export function preAggregateFileRecords(
       ultrafastCostUsd: bucket.ultrafastCostUsd,
       speedPremiumUsd: bucket.speedPremiumUsd,
       records: bucket.records,
+      requests: bucket.requests,
+      durationMs: bucket.durationMs,
       unpricedRecords: bucket.unpricedRecords,
       unpricedTokens: bucket.unpricedTokens,
       providerReportedRecords: bucket.providerReportedRecords,
@@ -285,6 +293,8 @@ function accumulateRecord(
   const priced = priceUsageWithCacheSavings(rates, record, priceOverrides);
 
   const totals = bucket.totals;
+  bucket.requests += record.requests ?? 1;
+  if (record.durationMs !== undefined) bucket.durationMs += record.durationMs;
   totals.uncachedInputTokens += record.totals.uncachedInputTokens;
   totals.cachedInputTokens += record.totals.cachedInputTokens;
   totals.cacheCreationTokens += record.totals.cacheCreationTokens;
@@ -503,6 +513,8 @@ export class UsageAggregator {
     bucket.speedPremiumUsd += entry.speedPremiumUsd;
     bucket.cacheSavingsUsd += entry.cacheSavingsUsd;
     bucket.records += entry.records;
+    bucket.requests += entry.requests;
+    bucket.durationMs += entry.durationMs;
     bucket.unpricedRecords += entry.unpricedRecords;
     bucket.unpricedTokens += entry.unpricedTokens;
     bucket.providerReportedRecords += entry.providerReportedRecords;
@@ -585,6 +597,8 @@ export class UsageAggregator {
         ultrafastCostUsd: 0,
         speedPremiumUsd: 0,
         records: 0,
+        requests: 0,
+        durationMs: 0,
         unpricedRecords: 0,
         unpricedTokens: 0,
         providerReportedRecords: 0,
@@ -636,6 +650,8 @@ export class UsageAggregator {
         ...(speedPremiumUsd === 0 ? {} : { speedPremiumUsd }),
         costSource: resolveCostSource(bucket),
         records: bucket.records,
+        requests: bucket.requests,
+        ...(bucket.durationMs > 0 ? { durationMs: bucket.durationMs } : {}),
         unpricedRecords: bucket.unpricedRecords,
         unpricedTokens: bucket.unpricedTokens,
         sessions: bucket.sessions.size,

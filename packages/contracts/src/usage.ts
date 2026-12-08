@@ -22,6 +22,7 @@ export const UsageProviderKind = Schema.Literals([
   "antigravity",
   "pi",
   "muse",
+  "deepseek",
 ]);
 export type UsageProviderKind = typeof UsageProviderKind.Type;
 
@@ -71,6 +72,10 @@ export const UsageBucket = Schema.Struct({
   speedPremiumUsd: Schema.optional(Schema.Number),
   costSource: UsageCostSource,
   records: NonNegativeInt,
+  /** Model requests in the bucket; absent from older servers and readers that cannot count them. */
+  requests: Schema.optional(NonNegativeInt),
+  /** Total wall-clock time of the bucket's requests; absent when the provider reports none. */
+  durationMs: Schema.optional(NonNegativeInt),
   unpricedRecords: NonNegativeInt,
   /** Absent from older servers; merges then estimate it from the unpriced record share. */
   unpricedTokens: Schema.optional(NonNegativeInt),

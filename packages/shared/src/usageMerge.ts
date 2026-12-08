@@ -20,6 +20,8 @@ export interface ProviderTotals {
   readonly costUsd: number;
   readonly totalTokens: number;
   readonly records: number;
+  readonly requests: number;
+  readonly durationMs: number;
   readonly sessions: number;
   readonly costShare: number;
   readonly tokenShare: number;
@@ -32,6 +34,8 @@ export interface ModelTotals {
   readonly totalTokens: number;
   readonly tokens: UsageTokenTotals;
   readonly records: number;
+  readonly requests: number;
+  readonly durationMs: number;
   readonly unpricedRecords: number;
   readonly unpricedTokens: number;
   readonly costShare: number;
@@ -95,6 +99,8 @@ export interface MergedUsage {
   readonly reasoningTokens: number;
   readonly totalTokens: number;
   readonly records: number;
+  readonly requests: number;
+  readonly durationMs: number;
   readonly sessions: number;
   readonly providers: readonly ProviderTotals[];
   readonly models: readonly ModelTotals[];
@@ -308,6 +314,8 @@ const EMPTY_MERGED: MergedUsage = {
   reasoningTokens: 0,
   totalTokens: 0,
   records: 0,
+  requests: 0,
+  durationMs: 0,
   sessions: 0,
   providers: [],
   models: [],
@@ -370,6 +378,8 @@ export function mergeUsage(
   let outputTokens = 0;
   let reasoningTokens = 0;
   let records = 0;
+  let requests = 0;
+  let durationMs = 0;
   let sessions = 0;
   let cacheSavingsUsd = 0;
   let providerReportedRecords = 0;
@@ -379,7 +389,14 @@ export function mergeUsage(
 
   const providerAccumulator = new Map<
     UsageProviderKind,
-    { costUsd: number; totalTokens: number; records: number; sessions: number }
+    {
+      costUsd: number;
+      totalTokens: number;
+      records: number;
+      requests: number;
+      durationMs: number;
+      sessions: number;
+    }
   >();
   const modelAccumulator = new Map<
     string,
@@ -389,6 +406,8 @@ export function mergeUsage(
       totalTokens: number;
       tokens: UsageTokenTotals;
       records: number;
+      requests: number;
+      durationMs: number;
       unpricedRecords: number;
       unpricedTokens: number;
     }
@@ -430,6 +449,8 @@ export function mergeUsage(
         costUsd: 0,
         totalTokens: 0,
         records: 0,
+        requests: 0,
+        durationMs: 0,
         sessions: 0,
       };
       provider.sessions += providerSessions;
@@ -447,6 +468,8 @@ export function mergeUsage(
       outputTokens += bucket.totals.outputTokens;
       reasoningTokens += bucket.totals.reasoningTokens;
       records += bucket.records;
+      requests += bucket.requests ?? bucket.records;
+      durationMs += bucket.durationMs ?? 0;
       unpricedRecords += bucket.unpricedRecords;
       if (bucket.costSource === "providerReported") providerReportedRecords += bucket.records;
       if (bucket.categoryCostUsd !== undefined) {
@@ -463,11 +486,15 @@ export function mergeUsage(
         costUsd: 0,
         totalTokens: 0,
         records: 0,
+        requests: 0,
+        durationMs: 0,
         sessions: 0,
       };
       provider.costUsd += bucket.costUsd;
       provider.totalTokens += tokens;
       provider.records += bucket.records;
+      provider.requests += bucket.requests ?? bucket.records;
+      provider.durationMs += bucket.durationMs ?? 0;
       providerAccumulator.set(bucket.provider, provider);
 
       const modelKey = `${bucket.provider} ${bucket.model}`;
@@ -483,6 +510,8 @@ export function mergeUsage(
           reasoningTokens: 0,
         },
         records: 0,
+        requests: 0,
+        durationMs: 0,
         unpricedRecords: 0,
         unpricedTokens: 0,
       };
@@ -496,6 +525,8 @@ export function mergeUsage(
         reasoningTokens: model.tokens.reasoningTokens + bucket.totals.reasoningTokens,
       };
       model.records += bucket.records;
+      model.requests += bucket.requests ?? bucket.records;
+      model.durationMs += bucket.durationMs ?? 0;
       model.unpricedRecords += bucket.unpricedRecords;
       if (bucket.unpricedTokens !== undefined) {
         model.unpricedTokens += bucket.unpricedTokens;
@@ -547,6 +578,8 @@ export function mergeUsage(
       costUsd: totals.costUsd,
       totalTokens: totals.totalTokens,
       records: totals.records,
+      requests: totals.requests,
+      durationMs: totals.durationMs,
       sessions: totals.sessions,
       costShare: costUsd === 0 ? 0 : totals.costUsd / costUsd,
       tokenShare: totalTokens === 0 ? 0 : totals.totalTokens / totalTokens,
@@ -561,6 +594,8 @@ export function mergeUsage(
       totalTokens: totals.totalTokens,
       tokens: totals.tokens,
       records: totals.records,
+      requests: totals.requests,
+      durationMs: totals.durationMs,
       unpricedRecords: totals.unpricedRecords,
       unpricedTokens: totals.unpricedTokens,
       costShare: costUsd === 0 ? 0 : totals.costUsd / costUsd,
@@ -590,6 +625,8 @@ export function mergeUsage(
     reasoningTokens,
     totalTokens,
     records,
+    requests,
+    durationMs,
     sessions,
     providers,
     models,
