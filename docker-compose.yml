@@ -14,7 +14,6 @@ services:
       args:
         APP_BASE_NAME: ${APP_BASE_NAME:-Polymath Code}
     image: polymath-code:${APP_IMAGE_TAG:-latest}
-    container_name: polymath-code
     restart: unless-stopped
     init: true
     environment:
@@ -56,7 +55,6 @@ services:
   #   docker compose --profile proxy up -d --build
   caddy:
     image: caddy:2.10-alpine
-    container_name: polymath-code-proxy
     profiles: ["proxy"]
     restart: unless-stopped
     depends_on:

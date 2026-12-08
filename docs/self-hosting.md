@@ -45,6 +45,14 @@ docker compose ps                  # wait for health: healthy
 The app listens on `127.0.0.1:3773`. The build stage compiles the web client, bundles the server,
 and copies a pruned production dependency tree into the runtime image.
 
+To run the agents with this machine's existing Codex/Claude sign-ins, add the local-CLI override
+(see [Use the host's Codex and Claude sign-ins](#use-the-hosts-codex-and-claude-sign-ins)):
+
+```sh
+./deploy/share-host-agent-logins.sh
+docker compose -f docker-compose.yml -f deploy/docker-compose.local-clis.yml up -d --build
+```
+
 For TLS on a public hostname, start the bundled Caddy profile instead of publishing the port:
 
 ```sh
@@ -116,6 +124,34 @@ is never sent to browsers. A key may instead be supplied as the instance environ
 
 Docker Compose reads `deploy/.env.example`. The image also accepts the flags of the `t3` command
 (`serve --host --port --base-dir`), and the Compose file passes the bind address explicitly.
+
+## Use the host's Codex and Claude sign-ins
+
+The image installs Codex and Claude Code CLIs, but a fresh container has no accounts. If this
+machine is already signed in to those CLIs, you can lend the container the same logins without
+copying over its history:
+
+```sh
+# 1. Copy the host's login files into an isolated folder the container mounts.
+./deploy/share-host-agent-logins.sh
+
+# 2. Start with the local-CLI override.
+docker compose -f docker-compose.yml -f deploy/docker-compose.local-clis.yml up -d
+```
+
+`share-host-agent-logins.sh` copies `~/.codex/auth.json` plus `config.toml`, and
+`~/.claude/.credentials.json`, `settings.json`, and `.claude.json` into
+`~/.polymath-agent-logins/`, then grants the container user (uid 10001) access with ACLs. The
+override mounts that folder at the container user's home. Host histories, session databases, and
+locks stay out of the container, and the copies keep their own state.
+
+- Re-run the script after signing in again on the host, or when a token expires.
+- Set `HOST_HOME` in `.env` if Compose runs as a different user than the one whose logins you want.
+- Codex and Claude then show **Authenticated** in **Settings → Providers** and are usable for
+  threads immediately.
+- **DeepSeek** needs its own credential: paste a DeepSeek API key in **Settings → Providers →
+  DeepSeek**. The harness itself is installed in the image; the host's interactive DeepSeek
+  account sign-in is not an API key and is not consumed by this provider.
 
 ## Reverse proxy and TLS
 

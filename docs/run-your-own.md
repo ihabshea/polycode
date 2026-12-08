@@ -70,6 +70,23 @@ The key is stored on your machine, never sent to the browser, and never shared w
 any other environment. Usage is reported per thread and on the Usage page; the harness runs tools on
 your machine under your thread's permission mode.
 
+## Use your existing Codex and Claude logins
+
+If Codex or Claude Code is already signed in on this machine, the container can use those accounts:
+
+```sh
+./deploy/share-host-agent-logins.sh
+docker compose -f docker-compose.yml -f deploy/docker-compose.local-clis.yml up -d
+```
+
+The script copies only the login files into `~/.polymath-agent-logins/` and grants the container user
+access; the override mounts them. Codex and Claude then report **Authenticated** in
+**Settings → Providers**. Re-run the script after re-signing in on the host.
+
+DeepSeek is separate: the harness is installed in the image, but you connect it with your own API key
+in **Settings → Providers → DeepSeek**. The host's interactive DeepSeek account sign-in is not an API
+key.
+
 ## Projects and data
 
 - Put repositories under `workspaces/` (or add any folder the container can reach).

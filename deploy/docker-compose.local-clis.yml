@@ -1,0 +1,16 @@
+# Run the host's signed-in Codex and Claude accounts inside Polymath Code.
+#
+#   ./deploy/share-host-agent-logins.sh
+#   docker compose -f docker-compose.yml \
+#                  -f deploy/docker-compose.local-clis.yml up -d
+#
+# The script copies the host's login files into ~/.polymath-agent-logins, which
+# this override mounts at the container user's home. The agents then run with
+# accounts already signed in on this machine; host history and CLI state are
+# not exposed or shared. Re-run the script when a host login is refreshed.
+services:
+  t3:
+    volumes:
+      - ${HOST_HOME:-/home/ubuntu}/.polymath-agent-logins/codex:/home/t3/.codex
+      - ${HOST_HOME:-/home/ubuntu}/.polymath-agent-logins/claude:/home/t3/.claude
+      - ${HOST_HOME:-/home/ubuntu}/.polymath-agent-logins/claude.json:/home/t3/.claude.json
