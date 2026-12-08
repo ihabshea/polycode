@@ -2548,6 +2548,32 @@ export function AboutSettingsPanel() {
         )}
       </SettingsSection>
 
+      <SettingsSection id="distribution" title={gt`Distribution`}>
+        <SettingsRow
+          title={gt`Unofficial fork`}
+          description={gt`Polymath Code is a self-hosted, unofficial fork of T3 Code. The upstream project and its maintainers do not endorse this deployment.`}
+          control={
+            <Button
+              render={
+                <a
+                  href="https://github.com/pingdotgg/t3code"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                />
+              }
+              size="sm"
+              variant="outline"
+            >
+              <T>Upstream</T>
+            </Button>
+          }
+        />
+        <SettingsRow
+          title={gt`License`}
+          description={gt`Source code is MIT licensed. T3 Code's name, wordmark, and icons belong to T3 Tools, Inc.`}
+        />
+      </SettingsSection>
+
       <SettingsSection id="legal" title={gt`Legal`}>
         <SettingsRow
           {...setting("privacy-policy")}

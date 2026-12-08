@@ -19,7 +19,12 @@ const hostedAppChannel = import.meta.env.VITE_HOSTED_APP_CHANNEL?.trim().toLower
 export const HOSTED_APP_CHANNEL =
   hostedAppChannel === "latest" || hostedAppChannel === "nightly" ? hostedAppChannel : null;
 export const HOSTED_APP_CHANNEL_LABEL = resolveHostedAppChannelLabel(HOSTED_APP_CHANNEL);
-export const APP_BASE_NAME = injectedDesktopAppBranding?.baseName ?? "T3 Code";
+// A fork can rename the product at build time without patching source; the
+// desktop bridge still wins, because its host owns the installed app's identity.
+const configuredBaseName = import.meta.env.VITE_APP_BASE_NAME?.trim();
+export const APP_BASE_NAME =
+  injectedDesktopAppBranding?.baseName ??
+  (configuredBaseName && configuredBaseName.length > 0 ? configuredBaseName : "T3 Code");
 export const APP_STAGE_LABEL =
   injectedDesktopAppBranding?.stageLabel ??
   resolveWebAppStageLabel({

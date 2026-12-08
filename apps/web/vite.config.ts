@@ -380,8 +380,12 @@ function bootstrapTitlePlugin(): Plugin {
         hostedAppChannel: configuredHostedAppChannel,
         development,
       });
-      const title = formatAppDisplayName({ baseName: "T3 Code", stageLabel });
-      return html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+      const baseName = process.env.VITE_APP_BASE_NAME?.trim() || "T3 Code";
+      const title = formatAppDisplayName({ baseName, stageLabel });
+      return html
+        .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+        .replaceAll('alt="T3 Code"', `alt="${baseName}"`)
+        .replaceAll('aria-label="T3 Code splash screen"', `aria-label="${baseName} splash screen"`);
     },
   };
 }
