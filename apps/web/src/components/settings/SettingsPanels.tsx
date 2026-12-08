@@ -2579,7 +2579,7 @@ export function AboutSettingsPanel() {
           {...setting("privacy-policy")}
           description={
             telemetryOff === undefined
-              ? gt`How we handle your data, including the pseudonymous product usage data T3 Code collects.`
+              ? gt`The upstream privacy policy. Provider usage and session data stay on this server, and this fork's deployment images disable product analytics.`
               : gt`How we handle your data. ${{ telemetryOff }}`
           }
           control={

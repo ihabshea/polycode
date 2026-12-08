@@ -22,6 +22,9 @@ services:
       T3CODE_HOST: 0.0.0.0
       T3CODE_PORT: "3773"
       T3CODE_LOG_LEVEL: ${T3CODE_LOG_LEVEL:-Info}
+      # No product analytics leave this deployment unless the operator opts in.
+      T3CODE_TELEMETRY_ENABLED: ${T3CODE_TELEMETRY_ENABLED:-false}
+      DO_NOT_TRACK: "1"
       # Optional transport-level settings. Provider credentials belong in
       # Settings → Providers; the instance environment can carry them instead.
       T3CODE_LAN: ${T3CODE_LAN:-0}

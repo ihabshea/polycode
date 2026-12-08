@@ -46,7 +46,9 @@ ENV NODE_ENV=production \
     T3CODE_HOME=/data \
     T3CODE_HOST=0.0.0.0 \
     T3CODE_PORT=3773 \
-    T3CODE_LOG_LEVEL=Info
+    T3CODE_LOG_LEVEL=Info \
+    T3CODE_TELEMETRY_ENABLED=false \
+    DO_NOT_TRACK=1
 
 RUN useradd --create-home --uid 10001 t3 \
     && mkdir -p /data /workspaces \

@@ -86,6 +86,8 @@ Operational rules:
 | `T3CODE_LOG_LEVEL`              | `Info`                                  | `Trace`…`Fatal`; logs go to stdout                            |
 | `T3CODE_LAN`                    | unset                                   | Accept LAN/tailnet connections. Prefer a proxy                |
 | `T3CODE_SERVER_BROWSER_SANDBOX` | unset                                   | Set `0` in containers where Chromium's sandbox is unavailable |
+| `T3CODE_TELEMETRY_ENABLED`      | `false` in the image                    | Product analytics; the image and unit disable them            |
+| `DO_NOT_TRACK`                  | `1` in the image                        | Overrides telemetry on, including for tools that honor it     |
 | `T3CODE_OTLP_*`                 | unset                                   | Optional OTLP tracing/metrics export                          |
 
 Provider credentials do **not** belong in this file. A DeepSeek API key typed into
