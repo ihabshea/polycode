@@ -1,0 +1,12 @@
+{
+  "name": "@polymathlabs/polybase-rehearsal",
+  "private": true,
+  "description": "Migration rehearsal: copy Polybase-shaped T3 auth records into a local Polybase console.",
+  "type": "module",
+  "scripts": {
+    "export-auth": "node export-auth.mjs"
+  },
+  "dependencies": {
+    "@polymathbase/polybase-client": "0.8.3"
+  }
+}
