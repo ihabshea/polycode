@@ -38,15 +38,10 @@ DeepSeek-specific behavior never leaks into shared components.
    dsh --version
    ```
 
-   In Docker, add it to the image or mount an executable and point **Harness binary path** at it.
-   A managed image extension is a one-line layer:
-
-   ```dockerfile
-   FROM polymath-code:latest
-   USER root
-   RUN npm install -g @deepseek-ai/dsh@<version>
-   USER t3
-   ```
+   The published image already installs a pinned harness (`DSH_VERSION`,
+   default `0.2.2-rc.5`). For another version, build with
+   `--build-arg DSH_VERSION=<version>`, or point **Harness binary path** at a
+   different installation on the server.
 
 2. Open **Settings → Providers → Add provider → DeepSeek** and paste a DeepSeek API key. The key is
    stored in the server's secret store; the browser only ever sees "configured".

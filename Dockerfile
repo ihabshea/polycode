@@ -39,6 +39,12 @@ RUN apt-get update \
         bash ca-certificates git openssh-client procps tini \
     && rm -rf /var/lib/apt/lists/*
 
+# The DeepSeek Harness is the coding agent the DeepSeek provider drives. Pinning
+# it keeps a deployment reproducible; the provider card reports the installed
+# version and the harness auto-update path stays the operator's choice.
+ARG DSH_VERSION=0.2.2-rc.5
+RUN npm install --global "@deepseek-ai/dsh@${DSH_VERSION}"
+
 WORKDIR /app
 COPY --from=builder /out/ ./
 
