@@ -1,5 +1,5 @@
 [Unit]
-Description=Polycode (self-hosted T3 Code platform)
+Description=Polycode self-hosted coding-agent environment
 Documentation=https://github.com/pingdotgg/t3code
 After=network-online.target
 Wants=network-online.target

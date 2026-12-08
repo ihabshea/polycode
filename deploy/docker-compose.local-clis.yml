@@ -1,4 +1,4 @@
-# Run the host's signed-in Codex and Claude accounts inside Polymath Code.
+# Run the host's signed-in Codex and Claude accounts inside Polycode.
 #
 #   ./deploy/share-host-agent-logins.sh
 #   docker compose -f docker-compose.yml \

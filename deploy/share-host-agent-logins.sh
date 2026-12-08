@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies the host's existing Codex and Claude logins into an isolated directory
-# that the container mounts. The agents then run inside Polymath Code with the
+# that the container mounts. The agents then run inside Polycode with the
 # accounts you already signed in on this machine, without exposing the host's
 # whole history or competing for its CLI state.
 #

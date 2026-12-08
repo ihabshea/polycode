@@ -56,7 +56,7 @@ docker compose -f docker-compose.yml -f deploy/docker-compose.local-clis.yml up 
 For TLS on a public hostname, start the bundled Caddy profile instead of publishing the port:
 
 ```sh
-T3_PUBLIC_HOST=t3.example.com docker compose --profile proxy up -d --build
+T3_PUBLIC_HOST=code.example.com docker compose --profile proxy up -d --build
 ```
 
 Caddy obtains a certificate, forwards WebSocket upgrades, and sets basic security headers.
@@ -68,7 +68,7 @@ expiring sessions and delegates them through one-time pairing links:
 
 ```sh
 # Inside the container (or on the host for a bare-metal run):
-docker compose exec t3 node dist/bin.mjs auth pairing create --base-url https://t3.example.com
+docker compose exec t3 node dist/bin.mjs auth pairing create --base-url https://code.example.com
 ```
 
 The command prints a `/pair#token=…` link. Open it once; the browser receives a session cookie
@@ -82,7 +82,7 @@ with a use budget instead of generating a token for each person:
 
 ```sh
 docker compose exec -t t3 node dist/bin.mjs auth pairing create \
-  --base-url https://t3.example.com --ttl 7d --uses 5 --label "team"
+  --base-url https://code.example.com --ttl 7d --uses 5 --label "team"
 ```
 
 The link pairs five browsers and then stops working.
@@ -188,7 +188,7 @@ A tunnel exposes the loopback-bound server without opening a port:
 
 ```sh
 cloudflared tunnel create polymath-code
-cloudflared tunnel route dns polymath-code t3.example.com
+cloudflared tunnel route dns polymath-code code.example.com
 cloudflared tunnel run --token "$TUNNEL_TOKEN"
 ```
 

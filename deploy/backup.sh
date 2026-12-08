@@ -1,5 +1,5 @@
 #!/bin/sh
-# Cold backup of a Compose-managed Polymath Code data volume.
+# Cold backup of a Compose-managed Polycode data volume.
 # Usage: ./deploy/backup.sh [/path/to/backups]
 set -eu
 BACKUP_DIR="${1:-./backups}"
