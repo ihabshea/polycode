@@ -20,7 +20,7 @@ New to T3 Code? Start with the **[User Guide & Index](./user/README.md)** for ho
 
 ### Self-hosting and the DeepSeek provider
 
-- [Self-hosting](./self-hosting.md) · [Docker and Compose](../docker-compose.yml) · [Security model](./security-model.md)
+- [Self-hosting](./self-hosting.md) · [Run your own copy](./run-your-own.md) · [Docker and Compose](../docker-compose.yml) · [Security model](./security-model.md)
 - [DeepSeek provider](./providers-deepseek.md) · [Testing](./testing.md)
 
 ### Remote, security & operations
