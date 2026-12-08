@@ -1,0 +1,16 @@
+.git
+.github
+**/node_modules
+**/dist
+**/dist-electron
+**/.t3
+**/.vite-plus
+**/coverage
+**/*.tsbuildinfo
+.repos
+.env
+.env.*
+**/*.log
+**/*.map
+release
+native

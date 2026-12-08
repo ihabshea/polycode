@@ -1,0 +1,17 @@
+# Caddy terminates TLS and forwards HTTP and WebSocket traffic to the app.
+# Caddy's reverse_proxy handles the Upgrade handshake, so no extra directive is
+# needed; long-lived sockets are why the app must stay the only origin.
+{$T3_PUBLIC_HOST:localhost} {
+	encode zstd gzip
+	reverse_proxy t3:3773 {
+		flush_interval -1
+		transport http {
+			read_timeout 0
+		}
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "same-origin"
+	}
+}

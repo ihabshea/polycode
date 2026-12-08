@@ -1,0 +1,75 @@
+# Polymath Code — single-server deployment.
+#
+#   cp deploy/.env.example .env
+#   docker compose up -d --build
+#   docker compose exec t3 node dist/bin.mjs auth pairing create --base-url https://your.host
+#
+# `t3` binds to loopback only; put Caddy (profile "proxy") or Cloudflare Tunnel
+# in front of it for HTTPS and WebSocket upgrades.
+
+services:
+  t3:
+    build:
+      context: .
+      args:
+        APP_BASE_NAME: ${APP_BASE_NAME:-Polymath Code}
+    image: polymath-code:${APP_IMAGE_TAG:-latest}
+    container_name: polymath-code
+    restart: unless-stopped
+    init: true
+    environment:
+      T3CODE_HOME: /data
+      T3CODE_HOST: 0.0.0.0
+      T3CODE_PORT: "3773"
+      T3CODE_LOG_LEVEL: ${T3CODE_LOG_LEVEL:-Info}
+      # Optional transport-level settings. Provider credentials belong in
+      # Settings → Providers; the instance environment can carry them instead.
+      T3CODE_LAN: ${T3CODE_LAN:-0}
+      T3CODE_SERVER_BROWSER_SANDBOX: ${T3CODE_SERVER_BROWSER_SANDBOX:-0}
+    volumes:
+      - t3data:/data
+      # Repositories the agents work in. Add projects from the UI under
+      # /workspaces; the container user must be able to write them.
+      - ${WORKSPACES_DIR:-./workspaces}:/workspaces
+    ports:
+      - "127.0.0.1:${T3CODE_PORT:-3773}:3773"
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3773/.well-known/t3/environment').then((r)=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    deploy:
+      resources:
+        limits:
+          memory: ${T3CODE_MEMORY_LIMIT:-4g}
+
+  # Optional TLS + WebSocket reverse proxy for a public hostname.
+  #   docker compose --profile proxy up -d --build
+  caddy:
+    image: caddy:2.10-alpine
+    container_name: polymath-code-proxy
+    profiles: ["proxy"]
+    restart: unless-stopped
+    depends_on:
+      t3:
+        condition: service_healthy
+    environment:
+      T3_PUBLIC_HOST: ${T3_PUBLIC_HOST:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+
+volumes:
+  t3data:
+  caddydata:
+  caddyconfig:

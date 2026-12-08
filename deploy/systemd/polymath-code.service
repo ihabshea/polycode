@@ -1,0 +1,31 @@
+[Unit]
+Description=Polymath Code (self-hosted T3 Code platform)
+Documentation=https://github.com/pingdotgg/t3code
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=polymath
+Group=polymath
+WorkingDirectory=/opt/polymath-code
+Environment=NODE_ENV=production
+Environment=T3CODE_HOME=/var/lib/polymath-code
+Environment=T3CODE_HOST=127.0.0.1
+Environment=T3CODE_PORT=3773
+Environment=T3CODE_LOG_LEVEL=Info
+ExecStart=/usr/bin/node dist/bin.mjs serve --host 127.0.0.1 --port 3773
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+KillMode=mixed
+StateDirectory=polymath-code
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/polymath-code
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
