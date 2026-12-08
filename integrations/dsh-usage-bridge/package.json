@@ -1,0 +1,15 @@
+{
+  "name": "dsh-usage-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DSH profile plugin that appends exact per-request token usage to a JSONL sidecar for the T3 Code DeepSeek provider.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "dsh": {
+    "plugin": true
+  }
+}

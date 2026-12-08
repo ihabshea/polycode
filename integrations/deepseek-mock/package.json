@@ -1,0 +1,14 @@
+{
+  "name": "@t3tools/deepseek-mock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contract-accurate mock of the DeepSeek Anthropic-compatible Messages API used to exercise the DSH-backed DeepSeek provider without a live key.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
