@@ -21,7 +21,8 @@
 > provider with model discovery, permission mapping, and exact usage reporting; production container
 > and reverse-proxy deployment; and a documented [security model](./docs/security-model.md).
 >
-> Run it with `./deploy/quickstart.sh` on your own machine — see [Run your own copy](./docs/run-your-own.md)
+> Download a standalone Linux executable from the [latest release](https://github.com/ihabshea/t3code/releases/latest),
+> or run it with `./deploy/quickstart.sh` — see [Run your own copy](./docs/run-your-own.md)
 > (or [Self-hosting](./docs/self-hosting.md) for a server with a domain).
 >
 > **This hosted instance belongs to its owner.** Friends should run their own copy; do not share its

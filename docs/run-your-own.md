@@ -19,6 +19,28 @@ on your machine.
 Windows: run the steps inside **WSL 2** (Ubuntu) or Git Bash with Docker Desktop's WSL integration.
 macOS Apple Silicon and Intel, and Linux x86_64/arm64 build natively.
 
+## Prebuilt executable (Linux x64)
+
+The [latest release](https://github.com/ihabshea/t3code/releases/latest) publishes a self-contained
+Linux x64 archive. It includes the web client, the DeepSeek Harness, Codex, and Claude Code; Node,
+Docker, and compilers are not required on the target machine.
+
+```sh
+curl -LO https://github.com/ihabshea/t3code/releases/download/v0.1.15-polymath.1/t3-0.1.15-polymath.1-linux-x64.tar.gz
+tar -xzf t3-0.1.15-polymath.1-linux-x64.tar.gz
+cd t3-0.1.15-polymath.1-linux-x64
+./t3 serve --host 127.0.0.1 --port 3773
+```
+
+Open `http://localhost:3773` for the product page, then mint your own link and pair this browser:
+
+```sh
+./t3 auth pairing create --base-url http://localhost:3773
+```
+
+The archive is built for x86_64 Linux. macOS and Windows builds come from source (or Docker) until
+signed artifacts are published; the download cards on the landing page point at the same guide.
+
 ## One command
 
 ```sh

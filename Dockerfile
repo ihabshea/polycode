@@ -54,8 +54,12 @@ RUN npm install --global \
       "@openai/codex@${CODEX_VERSION}" \
       "@anthropic-ai/claude-code@${CLAUDE_VERSION}"
 
+RUN useradd --create-home --uid 10001 t3 \
+    && mkdir -p /data /workspaces \
+    && chown -R t3:t3 /data /workspaces
 WORKDIR /app
-COPY --from=builder /out/ ./
+# Copy with ownership instead of a recursive chown: the app tree is multi-gigabyte.
+COPY --chown=10001:10001 --from=builder /out/ ./
 
 ENV NODE_ENV=production \
     T3CODE_HOME=/data \
@@ -65,9 +69,6 @@ ENV NODE_ENV=production \
     T3CODE_TELEMETRY_ENABLED=false \
     DO_NOT_TRACK=1
 
-RUN useradd --create-home --uid 10001 t3 \
-    && mkdir -p /data /workspaces \
-    && chown -R t3:t3 /data /workspaces /app
 USER t3
 
 EXPOSE 3773

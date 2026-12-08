@@ -15,6 +15,7 @@ import { CheckIcon, CopyIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { APP_DISPLAY_NAME, APP_VERSION } from "../branding";
+import { LandingPage } from "../components/landing/LandingPage";
 import { AppSidebarLayout } from "../components/AppSidebarLayout";
 import { CommandPalette } from "../components/CommandPalette";
 import { CustomSnoozeDialogHost, UseInAnotherAppDialogHost } from "../components/LazyRootDialogs";
@@ -187,7 +188,9 @@ function RootRouteBranch() {
 
   const isWelcome = pathname === "/welcome";
   if (authGateState.status !== "authenticated" && authGateState.status !== "hosted-static") {
-    return <Outlet />;
+    // Visitors land on a product page first; /pair stays the explicit entry point for an
+    // existing environment, and every other route still requires a session.
+    return pathname === "/" ? <LandingPage /> : <Outlet />;
   }
 
   // Settings can reopen /welcome mid-session, so it mounts everything the app does except the

@@ -36,7 +36,9 @@ export const Route = createFileRoute("/_chat")({
       context.authGateState.status !== "authenticated" &&
       context.authGateState.status !== "hosted-static"
     ) {
-      throw redirect({ to: "/pair", replace: true });
+      // The root route renders the public landing page for "/"; pair remains the entry for
+      // every other unauthenticated path.
+      if (location.pathname !== "/") throw redirect({ to: "/pair", replace: true });
     }
     return { appModalPage: isAppModalPage(location.pathname) };
   },

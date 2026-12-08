@@ -46,8 +46,9 @@ function PairRouteView() {
     <PairingRouteSurface
       auth={authGateState.auth}
       onAuthenticated={() => {
-        // Recreate the connection so WebSocket and cached scopes use the new pairing cookie.
-        router.history.replace("/");
+        // A desktop browser lands on the management dashboard; a phone keeps the chat-first home.
+        const desktop = window.matchMedia("(min-width: 768px)").matches;
+        router.history.replace(desktop ? "/dashboard" : "/");
         router.history.flush();
         window.location.reload();
       }}
