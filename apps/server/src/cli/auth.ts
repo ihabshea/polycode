@@ -1,4 +1,5 @@
 import {
+  AUTH_PAIRING_LINK_MAX_USES,
   AuthAccessWriteScope,
   AuthRevokePairingLinkInput,
   AuthSessionId,
@@ -95,6 +96,19 @@ const baseUrlFlag = Flag.String("base-url").pipe(
   Flag.optional,
 );
 
+const usesFlag = Flag.String("uses").pipe(
+  Flag.withSchema(
+    Schema.FiniteFromString.pipe(
+      Schema.check(Schema.isInt()),
+      Schema.check(Schema.isBetween({ minimum: 1, maximum: AUTH_PAIRING_LINK_MAX_USES })),
+    ),
+  ),
+  Flag.withDefault(1),
+  Flag.withDescription(
+    "How many clients may pair with this one link before it is spent (1-100). Share a link with several people instead of issuing one token each.",
+  ),
+);
+
 const tokenOnlyFlag = Flag.Boolean("token-only").pipe(
   Flag.withDescription("Print only the issued bearer token."),
   Flag.withDefault(false),
@@ -106,9 +120,12 @@ const pairingCreateCommand = Command.make("create", {
   ttl: ttlFlag,
   label: labelFlag,
   baseUrl: baseUrlFlag,
+  uses: usesFlag,
   json: jsonFlag,
 }).pipe(
-  Command.withDescription("Issue a new client pairing token."),
+  Command.withDescription(
+    "Issue a new client pairing token (one-time, or a shared link with --uses).",
+  ),
   Command.withHandler((flags) =>
     runWithEnvironmentAuth(
       flags,
@@ -117,6 +134,7 @@ const pairingCreateCommand = Command.make("create", {
           const issued = yield* environmentAuth.createPairingLink({
             scopes: flags.scopes,
             subject: "one-time-token",
+            uses: flags.uses,
             ...(Option.isSome(flags.ttl) ? { ttl: flags.ttl.value } : {}),
             ...(Option.isSome(flags.label) ? { label: flags.label.value } : {}),
           });

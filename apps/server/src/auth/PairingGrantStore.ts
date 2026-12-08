@@ -1,4 +1,5 @@
 import {
+  AUTH_PAIRING_LINK_MAX_USES,
   AuthAdministrativeClientScopes,
   AuthStandardClientScopes,
   type AuthClientMetadata,
@@ -258,6 +259,8 @@ export class PairingGrantStore extends Context.Service<
       readonly mcpApproval?: AuthMcpClientAccess;
       /** Spendable only after someone trusts `proofKeyThumbprint` as a T3 Connect device. */
       readonly requiresConnectApproval?: boolean;
+      /** Clients this link may pair; above 1 it stays spendable until exhausted. */
+      readonly uses?: number;
     }) => Effect.Effect<IssuedBootstrapCredential, BootstrapCredentialInternalError>;
     /** A device's open or denied request, reused so retries keep one request and one code. */
     readonly findPendingConnect: (
@@ -325,6 +328,13 @@ type ConsumeResult =
 
 const DEFAULT_ONE_TIME_TOKEN_TTL_MINUTES = Duration.minutes(5);
 
+/** Clamp a requested use count into what one shared link may carry. */
+function pairingLinkUses(uses: number | undefined): number | null {
+  if (uses === undefined || !Number.isFinite(uses)) return null;
+  const bounded = Math.min(AUTH_PAIRING_LINK_MAX_USES, Math.max(1, Math.trunc(uses)));
+  return bounded > 1 ? bounded : null;
+}
+
 const toPairingLink = (row: AuthPairingLinks.AuthPairingLinkRecord): AuthPairingLink => ({
   id: row.id,
   scopes: row.scopes,
@@ -332,6 +342,7 @@ const toPairingLink = (row: AuthPairingLinks.AuthPairingLinkRecord): AuthPairing
   ...(row.label ? { label: row.label } : {}),
   createdAt: row.createdAt,
   expiresAt: row.expiresAt,
+  ...(row.remainingUses === null ? {} : { remainingUses: row.remainingUses }),
   ...(row.requiresConnectApproval === 1 && row.proofKeyThumbprint
     ? {
         connectDeviceRequest: {
@@ -475,6 +486,11 @@ const make = Effect.gen(function* () {
       (isDevStartupToken ? DEV_STARTUP_TTL_HOURS : DEFAULT_ONE_TIME_TOKEN_TTL_MINUTES);
     const now = yield* DateTime.now;
     const expiresAt = DateTime.add(now, { milliseconds: Duration.toMillis(ttl) });
+    // Purpose-bound codes (MCP approvals, T3 Connect) are always one-shot.
+    const remainingUses =
+      input?.mcpApproval !== undefined || input?.requiresConnectApproval === true
+        ? null
+        : pairingLinkUses(input?.uses);
     const issued: IssuedBootstrapCredential = {
       id,
       credential,
@@ -495,6 +511,7 @@ const make = Effect.gen(function* () {
         label: input?.label ?? null,
         proofKeyThumbprint: input?.proofKeyThumbprint ?? null,
         ...(input?.requiresConnectApproval ? { requiresConnectApproval: true } : {}),
+        ...(remainingUses === null ? {} : { remainingUses }),
         createdAt: now,
         expiresAt: expiresAt,
       })
@@ -516,6 +533,7 @@ const make = Effect.gen(function* () {
         scopes: input?.scopes ?? AuthStandardClientScopes,
         subject,
         ...(input?.label ? { label: input.label } : {}),
+        ...(remainingUses === null ? {} : { remainingUses }),
         createdAt: now,
         expiresAt,
         ...(input?.requiresConnectApproval && input.proofKeyThumbprint

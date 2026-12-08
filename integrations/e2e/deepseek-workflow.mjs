@@ -471,6 +471,48 @@ async function main() {
     anonymous.status === 401 || anonymousBody.authenticated === false,
   );
 
+  console.log("== checking shared pairing links");
+  const sharedLinkResult = await run(
+    process.execPath,
+    [BIN, "auth", "pairing", "create", "--uses", "2", "--ttl", "1h", "--label", "team", "--json"],
+    { env },
+  );
+  let sharedLink = null;
+  try {
+    sharedLink = JSON.parse(sharedLinkResult.stdout.slice(sharedLinkResult.stdout.indexOf("{")));
+  } catch {
+    // Reported below.
+  }
+  check(
+    "A shared pairing link can carry several uses",
+    sharedLink?.uses === 2 && typeof sharedLink?.credential === "string",
+    `uses=${sharedLink?.uses}`,
+  );
+  const sharedFirst = await exchange(sharedLink?.credential ?? "");
+  const sharedSecond = await exchange(sharedLink?.credential ?? "");
+  check(
+    "Two people pair through one shared link",
+    sharedFirst.status === 200 &&
+      sharedSecond.status === 200 &&
+      sharedFirst.cookie !== undefined &&
+      sharedFirst.cookie !== sharedSecond.cookie,
+    `${sharedFirst.status}/${sharedSecond.status}`,
+  );
+  const sharedThird = await exchange(sharedLink?.credential ?? "");
+  check(
+    "A shared link stops after its last use",
+    sharedThird.status !== 200,
+    `status=${sharedThird.status}`,
+  );
+
+  const pairingList = await run(process.execPath, [BIN, "auth", "pairing", "list", "--json"], {
+    env,
+  });
+  check(
+    "An exhausted shared link leaves the active pairings",
+    !pairingList.stdout.includes(String(sharedLink?.id ?? "missing-id")),
+  );
+
   await stopServer(server);
   await mock.close();
   NodeFS.rmSync(root, { recursive: true, force: true });

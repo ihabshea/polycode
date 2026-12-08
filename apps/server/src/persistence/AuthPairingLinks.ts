@@ -7,7 +7,7 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 
-import { AuthClientMetadata, AuthEnvironmentScopes } from "@t3tools/contracts";
+import { AuthClientMetadata, AuthEnvironmentScopes, NonNegativeInt } from "@t3tools/contracts";
 
 import {
   type AuthPairingLinkRepositoryError,
@@ -37,6 +37,8 @@ export const AuthPairingLinkRecord = Schema.Struct({
   expiresAt: Schema.DateTimeUtcFromString,
   consumedAt: Schema.NullOr(Schema.DateTimeUtcFromString),
   revokedAt: Schema.NullOr(Schema.DateTimeUtcFromString),
+  /** Uses left for a shared link; null for one-time links and links created before this column. */
+  remainingUses: Schema.NullOr(NonNegativeInt),
   /** Spendable only once `proofKeyThumbprint` is a trusted T3 Connect device. */
   requiresConnectApproval: SqliteFlag,
   connectApproved: SqliteFlag,
@@ -53,6 +55,8 @@ export const CreateAuthPairingLinkInput = Schema.Struct({
   label: Schema.NullOr(Schema.String),
   proofKeyThumbprint: Schema.NullOr(Schema.String),
   requiresConnectApproval: Schema.optionalKey(Schema.Boolean),
+  /** Set above 1 for a shared link; null keeps the one-time behavior. */
+  remainingUses: Schema.optionalKey(Schema.NullOr(NonNegativeInt)),
   createdAt: Schema.DateTimeUtcFromString,
   expiresAt: Schema.DateTimeUtcFromString,
 });
@@ -128,6 +132,7 @@ const AuthPairingLinkRawDbRow = Schema.Struct({
   expiresAt: Schema.Unknown,
   consumedAt: Schema.Unknown,
   revokedAt: Schema.Unknown,
+  remainingUses: Schema.Unknown,
   requiresConnectApproval: Schema.Unknown,
   connectApproved: Schema.Unknown,
   requestedClient: Schema.Unknown,
@@ -205,7 +210,8 @@ export const make = Effect.gen(function* () {
           created_at,
           expires_at,
           consumed_at,
-          revoked_at
+          revoked_at,
+          remaining_uses
         )
         VALUES (
           ${input.id},
@@ -219,7 +225,8 @@ export const make = Effect.gen(function* () {
           ${input.createdAt},
           ${input.expiresAt},
           NULL,
-          NULL
+          NULL,
+          ${input.remainingUses ?? null}
         )
       `,
   });
@@ -238,10 +245,18 @@ export const make = Effect.gen(function* () {
     }) =>
       sql`
         UPDATE auth_pairing_links
-        SET consumed_at = ${consumedAt}
+        SET consumed_at = CASE
+              WHEN remaining_uses IS NULL OR remaining_uses <= 1 THEN ${consumedAt}
+              ELSE consumed_at
+            END,
+            remaining_uses = CASE
+              WHEN remaining_uses IS NULL THEN NULL
+              ELSE remaining_uses - 1
+            END
         WHERE credential = ${credential}
           AND revoked_at IS NULL
           AND consumed_at IS NULL
+          AND (remaining_uses IS NULL OR remaining_uses > 0)
           AND expires_at > ${now}
           AND (
             subject NOT LIKE ${`${MCP_APPROVAL_SUBJECT_PREFIX}%`}
@@ -281,6 +296,7 @@ export const make = Effect.gen(function* () {
           expires_at AS "expiresAt",
           consumed_at AS "consumedAt",
           revoked_at AS "revokedAt",
+          remaining_uses AS "remainingUses",
           requires_connect_approval AS "requiresConnectApproval",
           EXISTS (
             SELECT 1 FROM auth_connect_devices
@@ -307,6 +323,7 @@ export const make = Effect.gen(function* () {
           expires_at AS "expiresAt",
           consumed_at AS "consumedAt",
           revoked_at AS "revokedAt",
+          remaining_uses AS "remainingUses",
           requires_connect_approval AS "requiresConnectApproval",
           EXISTS (
             SELECT 1 FROM auth_connect_devices
@@ -359,6 +376,7 @@ export const make = Effect.gen(function* () {
           expires_at AS "expiresAt",
           consumed_at AS "consumedAt",
           revoked_at AS "revokedAt",
+          remaining_uses AS "remainingUses",
           requires_connect_approval AS "requiresConnectApproval",
           EXISTS (
             SELECT 1 FROM auth_connect_devices
@@ -383,6 +401,7 @@ export const make = Effect.gen(function* () {
       expires_at AS "expiresAt",
       consumed_at AS "consumedAt",
       revoked_at AS "revokedAt",
+      remaining_uses AS "remainingUses",
       requires_connect_approval AS "requiresConnectApproval",
       EXISTS (
         SELECT 1 FROM auth_connect_devices

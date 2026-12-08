@@ -98,7 +98,7 @@ export function PairingRouteSurface({
       <form className="mt-6 space-y-4" onSubmit={(event) => void handleSubmit(event)}>
         <div className="space-y-2">
           <label className="text-sm font-medium" htmlFor="pairing-token">
-            <T>Pairing token</T>
+            <T>Pairing token or invite</T>
           </label>
           <Input
             id="pairing-token"
@@ -108,7 +108,7 @@ export function PairingRouteSurface({
             disabled={isSubmitting}
             nativeInput
             onChange={(event) => setCredential(event.currentTarget.value)}
-            placeholder={gt`Paste a one-time token or pairing secret`}
+            placeholder={gt`Paste a pairing token or invite link`}
             spellCheck={false}
             value={credential}
           />
@@ -314,7 +314,9 @@ function describeAuthGate(
     );
   }
 
-  return resolve(msg("Enter a pairing token to start a session with this environment."));
+  return resolve(
+    msg("Enter a pairing token or invite link to start a session with this environment."),
+  );
 }
 
 function describeSupportedMethods(
@@ -326,9 +328,7 @@ function describeSupportedMethods(
     bootstrapMethods.includes("one-time-token")
   ) {
     return resolve(
-      msg(
-        "Desktop-managed pairing and one-time pairing tokens are both accepted for this environment.",
-      ),
+      msg("Desktop-managed pairing and pairing links are both accepted for this environment."),
     );
   }
 
@@ -342,7 +342,7 @@ function describeSupportedMethods(
 
   return resolve(
     msg(
-      "This environment accepts one-time pairing tokens. Pairing links can open this page directly, or you can paste the token here.",
+      "This environment accepts pairing links. A link can be single-use or shared with several people; each browser that opens it pairs separately.",
     ),
   );
 }

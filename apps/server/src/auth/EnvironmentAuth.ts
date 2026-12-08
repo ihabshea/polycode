@@ -1,4 +1,5 @@
 import {
+  AUTH_PAIRING_LINK_MAX_USES,
   AuthAccessTokenType,
   AuthAccessWriteScope,
   AuthMcpClientAccess,
@@ -69,6 +70,8 @@ export interface IssuedPairingLink {
   readonly scopes: ReadonlyArray<AuthEnvironmentScope>;
   readonly subject: string;
   readonly label?: string;
+  /** Clients this link can pair before it is spent; 1 for a normal one-time link. */
+  readonly uses: number;
   readonly createdAt: DateTime.Utc;
   readonly expiresAt: DateTime.Utc;
 }
@@ -550,6 +553,8 @@ export class EnvironmentAuth extends Context.Service<
       readonly purpose?: "startup";
       readonly mcpApproval?: AuthMcpClientAccess;
       readonly requiresConnectApproval?: boolean;
+      /** Clients this link may pair; above 1 it stays spendable until exhausted. */
+      readonly uses?: number;
     }) => Effect.Effect<
       IssuedPairingLink,
       ServerAuthInternalError | ManagedLimits.ManagedPolicyRefusedError
@@ -1232,13 +1237,20 @@ export const make = Effect.gen(function* () {
         ...(input?.purpose ? { purpose: input.purpose } : {}),
         ...(input?.mcpApproval ? { mcpApproval: input.mcpApproval } : {}),
         ...(input?.requiresConnectApproval ? { requiresConnectApproval: true } : {}),
+        ...(input?.uses !== undefined ? { uses: input.uses } : {}),
       });
+      // Purpose-bound credentials are one-shot by design; only plain links may be shared.
+      const uses =
+        input?.mcpApproval !== undefined || input?.requiresConnectApproval === true
+          ? 1
+          : Math.min(AUTH_PAIRING_LINK_MAX_USES, Math.max(1, Math.trunc(input?.uses ?? 1)));
       return {
         id: issued.id,
         credential: issued.credential,
         scopes: input?.scopes ?? AuthStandardClientScopes,
         subject: input?.subject ?? "one-time-token",
         ...(issued.label ? { label: issued.label } : {}),
+        uses,
         createdAt: DateTime.toUtc(createdAt),
         expiresAt: DateTime.toUtc(issued.expiresAt),
       } satisfies IssuedPairingLink;

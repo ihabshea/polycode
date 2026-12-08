@@ -67,6 +67,25 @@ The command prints a `/pair#token=…` link. Open it once; the browser receives 
 (HttpOnly, SameSite=Lax, Secure behind HTTPS) and the link cannot be reused. Pairing tokens expire
 after five minutes by default; `--ttl 1d` is available for a rollout window.
 
+### Pairing several people from one link
+
+A normal token pairs exactly one browser. When a few people need access, issue one **shared link**
+with a use budget instead of generating a token for each person:
+
+```sh
+docker compose exec -t t3 node dist/bin.mjs auth pairing create \
+  --base-url https://t3.example.com --ttl 7d --uses 5 --label "team"
+```
+
+The link pairs five browsers and then stops working.
+The budget is enforced atomically server-side (concurrent redemptions cannot overdraw it), capped at
+100, and every use creates an independent session with its own row under **Settings → Sharing &
+access**. Remove the link early with `auth pairing revoke <id>`; `auth pairing list` shows the uses
+left for unspent links.
+
+Share it over a channel you would trust with a password, and choose the smallest budget and TTL that
+works. A shared link is a bearer credential for N sessions.
+
 Operational rules:
 
 - Treat pairing links like passwords. They are one-time, but anyone who opens one gets the scopes

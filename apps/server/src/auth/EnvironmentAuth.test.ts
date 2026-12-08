@@ -604,6 +604,55 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
       }).pipe(Effect.provide(layerEnvironmentAuth())),
     );
 
+    it.effect(
+      "spends a shared pairing link once per client and refuses it after its last use",
+      () =>
+        Effect.gen(function* () {
+          const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
+          const shared = yield* serverAuth.createPairingLink({ uses: 2, label: "team" });
+
+          expect(shared.uses).toBe(2);
+          const first = yield* serverAuth.createBrowserSession(shared.credential, requestMetadata);
+          const afterFirstUse = yield* serverAuth.listPairingLinks();
+          expect(afterFirstUse.find((link) => link.id === shared.id)?.remainingUses).toBe(1);
+
+          const second = yield* serverAuth.createBrowserSession(shared.credential, requestMetadata);
+          expect(second.sessionToken).not.toBe(first.sessionToken);
+          expect((yield* serverAuth.listPairingLinks()).map((link) => link.id)).not.toContain(
+            shared.id,
+          );
+
+          const third = yield* serverAuth
+            .createBrowserSession(shared.credential, requestMetadata)
+            .pipe(Effect.flip);
+          expect(third._tag).toBe("ServerAuthInvalidCredentialError");
+
+          const sessions = yield* SessionStore.SessionStore;
+          const firstSession = yield* serverAuth.authenticateHttpRequest(
+            makeCookieRequest(sessions.cookieName, first.sessionToken),
+          );
+          const secondSession = yield* serverAuth.authenticateHttpRequest(
+            makeCookieRequest(sessions.cookieName, second.sessionToken),
+          );
+          expect(firstSession.subject).toBe(secondSession.subject);
+          expect(firstSession.sessionId).not.toBe(secondSession.sessionId);
+        }).pipe(Effect.provide(layerEnvironmentAuth())),
+    );
+
+    it.effect("clamps shared pairing uses and keeps purpose-bound credentials one-shot", () =>
+      Effect.gen(function* () {
+        const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
+        const clamped = yield* serverAuth.createPairingLink({ uses: 10_000 });
+        expect(clamped.uses).toBe(100);
+
+        const approval = yield* serverAuth.createPairingLink({
+          uses: 5,
+          mcpApproval: "approval-required",
+        });
+        expect(approval.uses).toBe(1);
+      }).pipe(Effect.provide(layerEnvironmentAuth())),
+    );
+
     it.effect("narrows seeded desktop grants to the requested scopes", () =>
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;

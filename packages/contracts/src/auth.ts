@@ -6,6 +6,7 @@ import {
   ForwardCompatibleArray,
   ClientSurface,
   ClientWebDeployment,
+  NonNegativeInt,
   TrimmedNonEmptyString,
 } from "./baseSchemas.ts";
 import { RuntimeMode } from "./providerPolicy.ts";
@@ -367,6 +368,9 @@ export const AuthConnectDeviceRequest = Schema.Struct({
 });
 export type AuthConnectDeviceRequest = typeof AuthConnectDeviceRequest.Type;
 
+/** Upper bound on a shared pairing link, so one leaked link cannot mint unlimited sessions. */
+export const AUTH_PAIRING_LINK_MAX_USES = 100;
+
 export const AuthPairingLink = Schema.Struct({
   id: TrimmedNonEmptyString,
   ...authScopeResponseFields,
@@ -374,6 +378,8 @@ export const AuthPairingLink = Schema.Struct({
   label: Schema.optionalKey(TrimmedNonEmptyString),
   createdAt: Schema.DateTimeUtc,
   expiresAt: Schema.DateTimeUtc,
+  /** Uses left on a shared (multi-use) pairing link; absent for one-time links. */
+  remainingUses: Schema.optionalKey(NonNegativeInt),
   /** Set while a T3 Connect device waits for approval. Older servers never send it. */
   connectDeviceRequest: Schema.optionalKey(AuthConnectDeviceRequest),
 });

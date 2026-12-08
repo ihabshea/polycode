@@ -54,6 +54,7 @@ export function formatIssuedPairingCredential(
         credential: credential.credential,
         ...(credential.label ? { label: credential.label } : {}),
         scopes: credential.scopes,
+        uses: credential.uses,
         expiresAt: toIsoString(credential.expiresAt),
         ...(pairUrl ? { pairUrl } : {}),
       },
@@ -67,6 +68,7 @@ export function formatIssuedPairingCredential(
       `Issued client pairing token ${credential.id}.`,
       `Token: ${credential.credential}`,
       ...(pairUrl ? [`Pair URL: ${pairUrl}`] : []),
+      `Uses: ${credential.uses}`,
       `Expires at: ${toIsoString(credential.expiresAt)}`,
     ].join(newline) + newline
   );
@@ -84,6 +86,9 @@ export function formatPairingCredentialList(
         id: credential.id,
         ...(credential.label ? { label: credential.label } : {}),
         scopes: credential.permissions ?? credential.scopes,
+        ...(credential.remainingUses === undefined
+          ? {}
+          : { remainingUses: credential.remainingUses }),
         createdAt: toIsoString(credential.createdAt),
         expiresAt: toIsoString(credential.expiresAt),
       })),
@@ -102,6 +107,9 @@ export function formatPairingCredentialList(
         [
           `${credential.id}${credential.label ? ` (${credential.label})` : ""}`,
           `  scopes: ${(credential.permissions ?? credential.scopes).join(" ")}`,
+          ...(credential.remainingUses === undefined
+            ? []
+            : [`  uses left: ${credential.remainingUses}`]),
           `  created: ${toIsoString(credential.createdAt)}`,
           `  expires: ${toIsoString(credential.expiresAt)}`,
         ].join(newline),
