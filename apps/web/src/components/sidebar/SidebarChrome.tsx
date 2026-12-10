@@ -193,6 +193,7 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 }
 
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
+  const gt = useGT();
   return (
     <span className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight">
       <PolycodeWordmark aria-label={gt`Polycode`} className="h-[1cap] w-auto shrink-0" />
